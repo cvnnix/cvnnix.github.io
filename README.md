@@ -9,6 +9,7 @@ There is nothing to install or build. Edit a file, commit it, and the site updat
 | I want to change... | Open |
 |---|---|
 | Any text, link, date or project | `index.html` |
+| The Chinese or French version | `js/translations.js` |
 | Colors, fonts or spacing | `css/style.css` (colors and fonts are at the top) |
 | My resume | Replace `Connie-Kang-Resume.pdf`, keeping the same name |
 | My photo | Upload a square `photo.jpg` next to `index.html`. It replaces the outline by itself |
@@ -17,6 +18,7 @@ There is nothing to install or build. Edit a file, commit it, and the site updat
 
 The other files rarely need changes:
 
+- `js/language.js` switches languages
 - `js/main.js` runs the timeline, tabs, topic picker and dark mode
 - `fonts/` holds the two typefaces, Source Serif and Source Sans
 - `robots.txt` and `sitemap.xml` help Google find the site
@@ -28,10 +30,19 @@ The other files rarely need changes:
 2. Make the change.
 3. Click **Commit changes**.
 
-**If you edit a CSS or JS file,** also raise its number in `index.html`, for example from `style.css?v=2` to `style.css?v=3`.
+**If you edit a CSS or JS file,** also raise its number in `index.html`, for example from `style.css?v=3` to `style.css?v=4`.
 Otherwise people may see the old version for a while, because browsers save these files.
 
 To see changes before publishing, download the repository and double-click `index.html`.
+
+## Languages
+
+The English text is in `index.html`. Each piece has a name, like `data-text="about-1"`.
+The Chinese and French for that name are in `js/translations.js`.
+
+- **When you change English text,** change the same name in `js/translations.js` too.
+- **New text without a translation** simply stays in English. To translate it, add `data-text="my-name"` to it in `index.html`, then add a `"my-name"` line under both `zh` and `fr`.
+- **To link to one language,** use `https://cvnnix.github.io/?lang=zh` or `?lang=fr`.
 
 ## Adding a project
 
@@ -54,8 +65,8 @@ To link to code or a demo, add this after the last `<p>`:
 
 ```html
 <ul class="project-links">
-  <li><a href="https://github.com/cvnnix/REPO-NAME"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> Code</a></li>
-  <li><a href="https://example.com"><svg class="icon" aria-hidden="true"><use href="#icon-world"/></svg> Live demo</a></li>
+  <li><a href="https://github.com/cvnnix/REPO-NAME" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> Code</a></li>
+  <li><a href="https://example.com" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-world"/></svg> Live demo</a></li>
 </ul>
 ```
 

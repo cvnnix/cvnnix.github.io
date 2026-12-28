@@ -136,7 +136,7 @@
       if (inside.length) section.hidden = inside.every((project) => project.hidden);
     });
     topicStatus.textContent = pickedIds
-      ? `Showing ${pickedIds.length} of ${projects.length} projects.`
+      ? say("topic-count", "Showing {count} of {total} projects.", { count: pickedIds.length, total: projects.length })
       : defaultStatus;
     showAll.hidden = !pickedIds;
     highlight();
@@ -168,7 +168,7 @@
 
   function setMode(dark) {
     page.classList.toggle("dark", dark);
-    const label = dark ? "Switch to light mode" : "Switch to dark mode";
+    const label = dark ? say("light-mode", "Switch to light mode") : say("dark-mode", "Switch to dark mode");
     modeButton.setAttribute("aria-label", label);
     modeButton.title = label;
   }

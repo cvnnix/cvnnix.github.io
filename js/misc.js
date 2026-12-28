@@ -5,16 +5,16 @@
   // The first book starts pulled off the shelf. The shelf shows as many books as fit
   // on the screen, so put favorites first. Sizes are in the drawing's units.
   const BOOKS = [
-    { title: "The Three Musketeers", about: "1844. Young d’Artagnan rides to Paris and befriends three swordsmen.", width: 44, height: 192 },
-    { title: "Twenty Years After", about: "1845. The musketeers reunite, older and on opposite sides.", width: 38, height: 176 },
-    { title: "The Vicomte de Bragelonne", about: "1847. The last musketeer story, with the man in the iron mask.", width: 50, height: 220 },
-    { title: "The Count of Monte Cristo", about: "1844. A sailor is wrongly jailed, escapes, and plans his revenge.", width: 58, height: 212 },
-    { title: "La Reine Margot", about: "1845. A royal wedding turns deadly in 16th-century France.", width: 36, height: 170 },
-    { title: "The Black Tulip", about: "1850. A prisoner tries to grow a perfect black flower.", width: 32, height: 158 },
-    { title: "The Corsican Brothers", about: "1844. Twin brothers feel each other’s pain, even far apart.", width: 34, height: 188 },
-    { title: "The Queen’s Necklace", about: "1849. A scandal over a diamond necklace hurts Marie Antoinette.", width: 46, height: 196 },
-    { title: "The Knight of Maison-Rouge", about: "1845. A plot to rescue Marie Antoinette from prison.", width: 42, height: 224 },
-    { title: "Chicot the Jester", about: "1846. A quick-witted jester looks out for King Henri III.", width: 38, height: 174 },
+    { title: say("book-musketeers", "The Three Musketeers"), about: say("book-musketeers-about", "1844. Young d’Artagnan rides to Paris and befriends three swordsmen."), width: 53, height: 192 },
+    { title: say("book-twenty-years", "Twenty Years After"), about: say("book-twenty-years-about", "1845. The musketeers reunite, older and on opposite sides."), width: 46, height: 176 },
+    { title: say("book-bragelonne", "The Vicomte de Bragelonne"), about: say("book-bragelonne-about", "1847. The last musketeer story, with the man in the iron mask."), width: 60, height: 220 },
+    { title: say("book-monte-cristo", "The Count of Monte Cristo"), about: say("book-monte-cristo-about", "1844. A sailor is wrongly jailed, escapes, and plans his revenge."), width: 70, height: 212 },
+    { title: say("book-margot", "La Reine Margot"), about: say("book-margot-about", "1845. A royal wedding turns deadly in 16th-century France."), width: 43, height: 170 },
+    { title: say("book-tulip", "The Black Tulip"), about: say("book-tulip-about", "1850. A prisoner tries to grow a perfect black flower."), width: 38, height: 158 },
+    { title: say("book-corsican", "The Corsican Brothers"), about: say("book-corsican-about", "1844. Twin brothers feel each other’s pain, even far apart."), width: 41, height: 188 },
+    { title: say("book-necklace", "The Queen’s Necklace"), about: say("book-necklace-about", "1849. A scandal over a diamond necklace hurts Marie Antoinette."), width: 55, height: 196 },
+    { title: say("book-maison-rouge", "The Knight of Maison-Rouge"), about: say("book-maison-rouge-about", "1845. A plot to rescue Marie Antoinette from prison."), width: 50, height: 224 },
+    { title: say("book-chicot", "Chicot the Jester"), about: say("book-chicot-about", "1846. A quick-witted jester looks out for King Henri III."), width: 46, height: 174 },
   ];
 
   // Tunes are lists of [note, beats]. Notes count up from middle C, which is 0.
@@ -46,11 +46,13 @@
   }
 
   // How big the bookshelf and squat are drawn. 1 is full size.
-  const SCALE = 0.72;
+  const SCALE = 0.75;
+
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 
   // Keeps drawings the same size on every screen, and returns how much width there is to fill
   function fitToScreen(svg, height) {
-    const width = Math.round(svg.parentElement.clientWidth / SCALE);
+    const width = Math.round(svg.getBoundingClientRect().width / SCALE);
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     return width;
   }
@@ -60,12 +62,13 @@
   /* ---------- Bookshelf ---------- */
 
   const shelf = getFigure("books");
+  shelf.title = document.querySelector(".book-title");
   const shelfHeight = 248;
   let pulledOut = BOOKS[0];
 
   function drawShelf() {
     const width = fitToScreen(shelf.svg, shelfHeight);
-    const gap = 7;
+    const smallestGap = 7;
 
     // Take books until the shelf is full, then center them
     const books = [];
@@ -73,10 +76,14 @@
     for (const book of BOOKS) {
       if (used + book.width > width - 16) break;
       books.push(book);
-      used += book.width + gap;
+      used += book.width + smallestGap;
     }
 
-    let x = 10;
+    // Spread them out a little to fill the shelf
+    const spare = width - 16 - used;
+    const gap = smallestGap + clamp(spare / books.length, 0, 14);
+
+    let x = 8;
     const drawings = books.map((book) => {
       const top = shelfHeight - 1.5 - book.height;
       const bands = [top + 10, top + 14, top + book.height - 12].map((y) => `M${x} ${y}h${book.width}`).join("");
@@ -84,7 +91,7 @@
         <g>
           <rect class="paper" x="${x}" y="${top}" width="${book.width}" height="${book.height}"/>
           <path d="${bands}" stroke-width=".7"/>
-          <text transform="translate(${x + book.width / 2 + 4.5} ${top + book.height - 19}) rotate(-90)">${book.title}</text>
+          ${drawTitle(book, x + book.width / 2, top)}
         </g>
       </g>`;
       x += book.width + gap;
@@ -102,12 +109,19 @@
     });
   }
 
+  // Chinese titles read from top to bottom. The others are turned on their side.
+  function drawTitle(book, middle, top) {
+    if (LANGUAGE === "zh") return `<text class="upright" x="${middle}" y="${top + 28}">${book.title}</text>`;
+    return `<text transform="translate(${middle + 4.5} ${top + book.height - 19}) rotate(-90)">${book.title}</text>`;
+  }
+
   function pullOut(book) {
     pulledOut = book;
     shelf.svg.querySelectorAll(".book").forEach((element) => {
       element.classList.toggle("out", element.getAttribute("aria-label") === book.title);
     });
-    shelf.hint.textContent = `${book.title}, ${book.about}`;
+    shelf.title.textContent = book.title;
+    shelf.hint.textContent = book.about;
   }
 
   shelf.button.addEventListener("click", () => {
@@ -140,8 +154,8 @@
     if (speaker) speaker.gain.value = muted ? 0 : 1;
     soundButton.classList.toggle("muted", muted);
     soundButton.setAttribute("aria-pressed", muted);
-    soundButton.title = muted ? "Turn sound on" : "Mute sound";
-    soundButton.querySelector("span").textContent = muted ? "Sound off" : "Sound on";
+    soundButton.title = muted ? say("unmute", "Turn sound on") : say("mute", "Mute sound");
+    soundButton.querySelector("span").textContent = muted ? say("sound-off", "Sound off") : say("sound-on", "Sound on");
   }
 
   // Remembers the choice for the next visit
@@ -178,7 +192,7 @@
         time += beats * tune.beat;
       });
       timers.push(setTimeout(stop, time));
-      button.textContent = "Stop";
+      button.textContent = say("stop", "Stop");
     }
 
     return { play, stop, isPlaying: () => timers.length > 0 };
@@ -357,7 +371,7 @@
     string.addEventListener("pointerenter", (event) => {
       if (violinPlayer.isPlaying()) return;
       const needsClick = !muted && !(audio && audio.state === "running");
-      if (needsClick) violin.hint.textContent = "Violin: click a string to turn on sound.";
+      if (needsClick) violin.hint.textContent = say("violin-click", "Violin: click a string to turn on sound.");
       else if (event.pointerType === "mouse") playViolin(note, 0.7);
     });
   });
@@ -420,7 +434,7 @@
 
   function drawSquat() {
     squatWidth = fitToScreen(squat.svg, squatHeight);
-    const count = 2 * Math.floor((squatWidth / 98 - 1) / 2) + 1; // odd, so one is at the bottom
+    const count = Math.max(3, 2 * Math.floor((squatWidth / 135 - 1) / 2) + 1); // odd, so one is at the bottom
     const moments = Array.from({ length: count }, (_, i) => i / (count - 1));
     const barPath = Array.from({ length: 81 }, (_, i) => getPose(placeAt(i / 80), depthAt(i / 80)).bar);
 
@@ -438,9 +452,9 @@
   function countRep() {
     reps++;
     const inSet = reps % REPS_PER_SET;
-    squat.hint.textContent = inSet
-      ? `${inSet} ${inSet === 1 ? "rep" : "reps"}. Keep going!`
-      : `${REPS_PER_SET} reps. That’s a set! Take a rest.`;
+    if (inSet === 0) squat.hint.textContent = say("set-done", "{count} reps. That’s a set! Take a rest.", { count: REPS_PER_SET });
+    else if (inSet === 1) squat.hint.textContent = say("rep", "{count} rep. Keep going!", { count: inSet });
+    else squat.hint.textContent = say("reps", "{count} reps. Keep going!", { count: inSet });
   }
 
   function doRep() {

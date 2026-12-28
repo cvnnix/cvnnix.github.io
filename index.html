@@ -36,7 +36,7 @@
   <link rel="icon" href="favicon.svg">
   <!-- After editing a CSS or JS file, raise its ?v= number here (and at the bottom of this page).
        That makes browsers load the new version instead of a saved old one. -->
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 
   <!-- Picks dark or light mode before the page appears, so it doesn't flash -->
   <script>
@@ -61,8 +61,8 @@
     </div>
     <div>
       <h1>Connie Kang</h1>
-      <p class="role">Graduate Student</p>
-      <p class="school">Vanderbilt University</p>
+      <p class="role" data-text="role">Graduate Student</p>
+      <p class="school" data-text="school">Vanderbilt University</p>
     </div>
   </div>
 
@@ -72,35 +72,43 @@
     <div class="years" aria-hidden="true"></div>
 
     <div class="track">
-      <span class="track-name">Education</span>
-      <a href="#background" data-start="2026-08" data-end="2027-05"><span>M.S.</span></a>
-      <a href="#background" data-start="2021-08" data-end="2025-05"><span>B.A.</span></a>
+      <span class="track-name" data-text="education">Education</span>
+      <a href="#background" data-start="2026-08" data-end="2027-05"><span data-text="masters">M.S.</span></a>
+      <a href="#background" data-start="2021-08" data-end="2025-05"><span data-text="bachelors">B.A.</span></a>
     </div>
 
     <div class="track research">
-      <span class="track-name">Research</span>
+      <span class="track-name" data-text="research">Research</span>
       <a href="#text-signals" data-start="2026-08" data-end="2027-05"><span>AllianceBernstein</span></a>
-      <a href="#purdue" data-start="2026-06" data-end="2026-08"><span>Purdue</span></a>
-      <a href="#tamu" data-start="2025-06" data-end="2025-08"><span>Texas A&amp;M</span></a>
-      <a href="#rocca" data-start="2024-01" data-end="2025-05"><span>ROCCA Lab</span></a>
-      <a href="#hku" data-start="2023-05" data-end="2023-08"><span>Hong Kong</span></a>
+      <a href="#purdue" data-start="2026-06" data-end="2026-08"><span data-text="purdue-short">Purdue</span></a>
+      <a href="#tamu" data-start="2025-06" data-end="2025-08"><span data-text="tamu-short">Texas A&amp;M</span></a>
+      <a href="#rocca" data-start="2024-01" data-end="2025-05"><span data-text="rocca-short">ROCCA Lab</span></a>
+      <a href="#hku" data-start="2023-05" data-end="2023-08"><span data-text="hku-short">Hong Kong</span></a>
     </div>
 
     <div class="track">
-      <span class="track-name">Work</span>
+      <span class="track-name" data-text="work">Work</span>
       <a href="#forecast" data-also="bias" data-start="2025-06" data-end="2026-08"><span>USAA</span></a>
-      <a href="#stress" data-start="2024-05" data-end="2024-08"><span>USAA intern</span></a>
+      <a href="#stress" data-start="2024-05" data-end="2024-08"><span data-text="usaa-intern">USAA intern</span></a>
     </div>
   </nav>
 
   <div class="contact">
-    <h2>Contact</h2>
+    <h2 data-text="contact">Contact</h2>
     <ul>
-      <li><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"/></svg> Nashville, Tennessee</li>
-      <li><a href="mailto:connie.l.kang@vanderbilt.edu"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> Email</a></li>
-      <li><a href="https://www.linkedin.com/in/connie-kang-n1"><svg class="icon" aria-hidden="true"><use href="#icon-brand-linkedin"/></svg> LinkedIn</a></li>
-      <li><a href="https://github.com/cvnnix"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> GitHub</a></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"/></svg> <span data-text="location">Nashville, Tennessee</span></li>
+      <li><a href="mailto:connie.l.kang@vanderbilt.edu"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> <span data-text="email">Email</span></a></li>
+      <li><a href="https://www.linkedin.com/in/connie-kang-n1" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-brand-linkedin"/></svg> LinkedIn</a></li>
+      <li><a href="https://github.com/cvnnix" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> GitHub</a></li>
     </ul>
+  </div>
+
+  <!-- The Chinese and French words are in js/translations.js -->
+  <div class="languages">
+    <svg class="icon" aria-hidden="true"><use href="#icon-language"/></svg>
+    <a href="?lang=en" data-language="en" lang="en">English</a>
+    <a href="?lang=zh" data-language="zh" lang="zh-Hans">中文</a>
+    <a href="?lang=fr" data-language="fr" lang="fr">Français</a>
   </div>
 </header>
 
@@ -108,12 +116,12 @@
 
   <!-- ==================== TABS ==================== -->
   <nav class="tabs" aria-label="Sections">
-    <a href="#about">About</a>
-    <a href="#research">Research</a>
-    <a href="#work">Work</a>
-    <a href="#projects">Projects</a>
-    <a href="#misc">Misc</a>
-    <a href="Connie-Kang-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="#about" data-text="about">About</a>
+    <a href="#research" data-text="research">Research</a>
+    <a href="#work" data-text="work">Work</a>
+    <a href="#projects" data-text="projects">Projects</a>
+    <a href="#misc" data-text="misc">Misc</a>
+    <a href="Connie-Kang-Resume.pdf" target="_blank" rel="noopener" data-text="resume">Resume</a>
     <button type="button" class="mode">
       <svg class="icon sun" aria-hidden="true"><use href="#icon-sun"/></svg>
       <svg class="icon moon" aria-hidden="true"><use href="#icon-moon"/></svg>
@@ -122,76 +130,83 @@
 
   <!-- ==================== ABOUT ==================== -->
   <section id="about" class="part">
-    <h2>About</h2>
+    <h2 data-text="about">About</h2>
     <div class="intro">
-      <p>
+      <p data-text="about-1">
         Hi, I’m Connie! I’m a master’s student in data science at
-        <a href="https://www.vanderbilt.edu/">Vanderbilt University</a>.
+        <a href="https://www.vanderbilt.edu/" target="_blank" rel="noopener">Vanderbilt University</a>.
         My research interests include <b>statistics and machine learning</b>,
         <b>operations research</b>, and <b>quantitative finance</b>.
-        I’m currently working with <a href="https://www.alliancebernstein.com/">AllianceBernstein</a>
+        I’m currently working with <a href="https://www.alliancebernstein.com/" target="_blank" rel="noopener">AllianceBernstein</a>
         on whether language and sentiment in financial text can help predict stock returns.
       </p>
-      <p>
-        Before my master’s, I was a quantitative risk analyst at <a href="https://www.usaa.com/">USAA</a>,
+      <p data-text="about-2">
+        Before my master’s, I was a quantitative risk analyst at <a href="https://www.usaa.com/" target="_blank" rel="noopener">USAA</a>,
         where I built models for economic forecasting, bias auditing and stress testing.
         I’ve also done research at Purdue University, Texas A&amp;M University, the University of Hong Kong
         and Vanderbilt’s ROCCA Lab. You can find more information in my
         <a href="Connie-Kang-Resume.pdf" target="_blank" rel="noopener">resume</a>.
       </p>
-      <p>Outside of school, I love <a href="#misc">reading, music and the gym</a>.</p>
+      <p data-text="about-3">Outside of school, I love <a href="#misc">reading, music and the gym</a>.</p>
     </div>
   </section>
 
   <section id="background" class="part">
-    <h2>Background</h2>
+    <h2 data-text="background">Background</h2>
     <!-- The word after "icon-" picks the icon. The full list is at the bottom of this file. -->
     <div class="facts">
       <div>
-        <h3>Education</h3>
+        <h3 data-text="education">Education</h3>
         <ul>
           <li>
             <svg class="icon" aria-hidden="true"><use href="#icon-school"/></svg>
-            <div>M.S. in Data Science, expected 2027<span>Vanderbilt University</span></div>
+            <div><b data-text="ms">M.S. in Data Science, expected 2027</b><span data-text="school">Vanderbilt University</span></div>
           </li>
           <li>
             <svg class="icon" aria-hidden="true"><use href="#icon-school"/></svg>
-            <div>B.A. in Economics and in Medicine, Health, and Society, 2025<span>Vanderbilt University. Minors in Data Science and Business</span></div>
+            <div><b data-text="ba">B.A. in Economics and in Medicine, Health, and Society, 2025</b><span data-text="ba-minors">Vanderbilt University. Minors in Data Science and Business</span></div>
           </li>
         </ul>
       </div>
       <div>
-        <h3>Teaching</h3>
+        <h3 data-text="teaching">Teaching</h3>
         <ul>
           <li>
             <svg class="icon" aria-hidden="true"><use href="#icon-presentation"/></svg>
-            <div>Head TA, Fundamentals of Data Science<span>DS 3100, Vanderbilt University</span></div>
+            <div><b data-text="ta-3100">Head TA, Fundamentals of Data Science</b><span data-text="ta-3100-where">DS 3100, Vanderbilt University</span></div>
           </li>
           <li>
             <svg class="icon" aria-hidden="true"><use href="#icon-presentation"/></svg>
-            <div>TA, Statistics for Data Science<span>DS 2100, Vanderbilt University</span></div>
+            <div><b data-text="ta-2100">TA, Statistics for Data Science</b><span data-text="ta-2100-where">DS 2100, Vanderbilt University</span></div>
           </li>
         </ul>
       </div>
       <div>
-        <h3>Tools</h3>
+        <h3 data-text="tools">Tools</h3>
         <ul>
           <li>
             <svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>
-            <div>Python, R, SQL, Julia, C/C++, Stata, Matlab<span>Programming and statistics</span></div>
+            <div><b>Python, R, SQL, Julia, C/C++, Stata, Matlab</b><span data-text="tools-code">Programming and statistics</span></div>
           </li>
           <li>
             <svg class="icon" aria-hidden="true"><use href="#icon-chart-bar"/></svg>
-            <div>Snowflake, Tableau, Power BI<span>Data and dashboards</span></div>
+            <div><b>Snowflake, Tableau, Power BI</b><span data-text="tools-data">Data and dashboards</span></div>
           </li>
         </ul>
       </div>
       <div>
-        <h3>Languages</h3>
+        <h3 data-text="languages">Languages</h3>
         <ul>
           <li>
             <svg class="icon" aria-hidden="true"><use href="#icon-language"/></svg>
-            <div>English, Chinese, French</div>
+            <div>
+              <b>
+                <a href="?lang=en" lang="en">English</a>,
+                <a href="?lang=zh" lang="zh-Hans">中文</a>,
+                <a href="?lang=fr" lang="fr">Français</a>
+              </b>
+              <span data-text="languages-note">Click one to read this site in that language</span>
+            </div>
           </li>
         </ul>
       </div>
@@ -201,36 +216,36 @@
   <!-- ==================== TOPIC PICKER ====================
        Each button shows the projects that list its data-topic in their data-topics. -->
   <section class="part">
-    <h2>Browse by topic</h2>
+    <h2 data-text="topics">Browse by topic</h2>
     <div class="topic-list">
-      <button type="button" data-topic="machine-learning">Machine learning</button>
-      <button type="button" data-topic="bayesian">Bayesian statistics</button>
-      <button type="button" data-topic="optimization">Simulation and optimization</button>
-      <button type="button" data-topic="finance">Finance and risk</button>
-      <button type="button" data-topic="policy">Economics and policy</button>
+      <button type="button" data-topic="machine-learning" data-text="topic-ml">Machine learning</button>
+      <button type="button" data-topic="bayesian" data-text="topic-bayesian">Bayesian statistics</button>
+      <button type="button" data-topic="optimization" data-text="topic-optimization">Simulation and optimization</button>
+      <button type="button" data-topic="finance" data-text="topic-finance">Finance and risk</button>
+      <button type="button" data-topic="policy" data-text="topic-policy">Economics and policy</button>
     </div>
     <p class="topic-status">
-      <span role="status">Pick a topic to see my related projects. The small figures are just for fun, so play with them.</span>
-      <button type="button" class="show-all" hidden>Show all</button>
+      <span role="status" data-text="topic-hint">Pick a topic to see my related projects. The small figures are just for fun, so play with them.</span>
+      <button type="button" class="show-all" hidden data-text="show-all">Show all</button>
     </p>
   </section>
 
   <!-- ==================== RESEARCH ==================== -->
   <section id="research" class="part">
-    <h2>Research</h2>
+    <h2 data-text="research">Research</h2>
 
     <article id="text-signals" class="project" data-topics="machine-learning finance">
       <figure data-figure="headlines">
         <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
         <figcaption>
-          <span class="hint">The line follows the mood of the headlines.</span>
-          <button type="button">New headlines</button>
+          <span class="hint" data-text="text-signals-hint">The line follows the mood of the headlines.</span>
+          <button type="button" data-text="text-signals-button">New headlines</button>
         </figcaption>
       </figure>
       <div class="text">
-        <h3>Predicting stock returns from financial text</h3>
-        <p class="where">With AllianceBernstein<br>2026 to 2027</p>
-        <p>
+        <h3 data-text="text-signals-title">Predicting stock returns from financial text</h3>
+        <p class="where" data-text="text-signals-where">With AllianceBernstein<br>2026 to 2027</p>
+        <p data-text="text-signals">
           I study whether language and sentiment in financial text can help predict stock returns.
           The work applies natural language processing to alternative data, with a focus on signals for equity research.
         </p>
@@ -241,14 +256,14 @@
       <figure data-figure="network">
         <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
         <figcaption>
-          <span class="hint">Point at a node to reroute the signal.</span>
-          <button type="button">Reroute</button>
+          <span class="hint" data-text="purdue-hint">Point at a node to reroute the signal.</span>
+          <button type="button" data-text="purdue-button">Reroute</button>
         </figcaption>
       </figure>
       <div class="text">
-        <h3>Generalization in overparameterized neural networks</h3>
-        <p class="where">Purdue University, advised by Dr. Faming Liang<br>Summer 2026</p>
-        <p>
+        <h3 data-text="purdue-title">Generalization in overparameterized neural networks</h3>
+        <p class="where" data-text="purdue-where">Purdue University, advised by Dr. Faming Liang<br>Summer 2026</p>
+        <p data-text="purdue">
           I studied why very large neural networks generalize well.
           The work connected classical approximation theory with Bayesian sparsity and stochastic gradient-based
           inference to analyze generalization, model complexity and uncertainty.
@@ -260,14 +275,14 @@
       <figure data-figure="warehouses">
         <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
         <figcaption>
-          <span class="hint">Drag a store. It switches to the nearest warehouse.</span>
-          <button type="button">Move stores</button>
+          <span class="hint" data-text="tamu-hint">Drag a store. It switches to the nearest warehouse.</span>
+          <button type="button" data-text="tamu-button">Move stores</button>
         </figcaption>
       </figure>
       <div class="text">
-        <h3>Supply chain optimization under demand uncertainty</h3>
-        <p class="where">Texas A&amp;M University, advised by Dr. Lan Zhou<br>Summer 2025</p>
-        <p>
+        <h3 data-text="tamu-title">Supply chain optimization under demand uncertainty</h3>
+        <p class="where" data-text="tamu-where">Texas A&amp;M University, advised by Dr. Lan Zhou<br>Summer 2025</p>
+        <p data-text="tamu">
           I developed a stochastic optimization framework that combines statistical learning with linear
           programming to allocate logistics. Across simulated scenarios, higher prediction error raised total cost
           by about 18% and lowered allocation efficiency by about 12%.
@@ -279,14 +294,14 @@
       <figure data-figure="missing-data">
         <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
         <figcaption>
-          <span class="hint">Go over the gaps to fill in missing data.</span>
-          <button type="button">Start over</button>
+          <span class="hint" data-text="rocca-hint">Go over the gaps to fill in missing data.</span>
+          <button type="button" data-text="rocca-button">Start over</button>
         </figcaption>
       </figure>
       <div class="text">
-        <h3>Economic sanctions and military capabilities</h3>
-        <p class="where">Vanderbilt ROCCA Lab, advised by Dr. Brett V. Benson and Dr. Andres J. Gannon<br>2024 to 2025</p>
-        <p>
+        <h3 data-text="rocca-title">Economic sanctions and military capabilities</h3>
+        <p class="where" data-text="rocca-where">Vanderbilt ROCCA Lab, advised by Dr. Brett V. Benson and Dr. Andres J. Gannon<br>2024 to 2025</p>
+        <p data-text="rocca">
           I expanded datasets on key sanction variables by 85% and reviewed more than 200 documents to support a
           difference-in-differences design. I also compiled data on more than 3,000 weapons systems for the rDMC dataset.
         </p>
@@ -297,14 +312,14 @@
       <figure data-figure="market">
         <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
         <figcaption>
-          <span class="hint">Black days went up. Red days went down.</span>
-          <button type="button">New market</button>
+          <span class="hint" data-text="hku-hint">Black days went up. Red days went down.</span>
+          <button type="button" data-text="hku-button">New market</button>
         </figcaption>
       </figure>
       <div class="text">
-        <h3>Equity price forecasting and trading signals</h3>
-        <p class="where">University of Hong Kong, advised by Dr. Charles Kang<br>2023</p>
-        <p>
+        <h3 data-text="hku-title">Equity price forecasting and trading signals</h3>
+        <p class="where" data-text="hku-where">University of Hong Kong, advised by Dr. Charles Kang<br>2023</p>
+        <p data-text="hku">
           I built research pipelines in Python and R that processed more than 500 million stock market data points.
           I then developed tree-based models to forecast price movements and extract trading signals.
         </p>
@@ -314,20 +329,20 @@
 
   <!-- ==================== WORK ==================== -->
   <section id="work" class="part">
-    <h2>Work</h2>
+    <h2 data-text="work">Work</h2>
 
     <article id="forecast" class="project" data-topics="machine-learning finance policy">
       <figure data-figure="forecast">
         <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
         <figcaption>
-          <span class="hint">Pick a spot to choose a future.</span>
-          <button type="button">Surprise me</button>
+          <span class="hint" data-text="forecast-hint">Pick a spot to choose a future.</span>
+          <button type="button" data-text="forecast-button">Surprise me</button>
         </figcaption>
       </figure>
       <div class="text">
-        <h3>Macroeconomic forecasting</h3>
-        <p class="where">USAA, Quantitative Risk Analyst<br>June 2025 to August 2026</p>
-        <p>
+        <h3 data-text="forecast-title">Macroeconomic forecasting</h3>
+        <p class="where" data-text="forecast-where">USAA, Quantitative Risk Analyst<br>June 2025 to August 2026</p>
+        <p data-text="forecast">
           I built an ensemble of machine learning models that forecasts more than 200 macroeconomic variables across
           economic scenarios. The model replaced a vendor tool and reduced manual processing time by over 90%.
         </p>
@@ -338,14 +353,14 @@
       <figure data-figure="groups">
         <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
         <figcaption>
-          <span class="hint">Slide the red curve to compare two groups.</span>
-          <button type="button">Slide it</button>
+          <span class="hint" data-text="bias-hint">Slide the red curve to compare two groups.</span>
+          <button type="button" data-text="bias-button">Slide it</button>
         </figcaption>
       </figure>
       <div class="text">
-        <h3>Bias auditing for insurance models</h3>
-        <p class="where">USAA, Quantitative Risk Analyst<br>June 2025 to August 2026</p>
-        <p>
+        <h3 data-text="bias-title">Bias auditing for insurance models</h3>
+        <p class="where" data-text="bias-where">USAA, Quantitative Risk Analyst<br>June 2025 to August 2026</p>
+        <p data-text="bias">
           I built a Bayesian inference model that combines census-based priors with name and location data.
           It supported bias audits of more than 100 insurance models across all lines of business.
         </p>
@@ -356,14 +371,14 @@
       <figure data-figure="scenarios">
         <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
         <figcaption>
-          <span class="hint">Possible futures, with the worst one in red.</span>
-          <button type="button">Run again</button>
+          <span class="hint" data-text="stress-hint">Possible futures, with the worst one in red.</span>
+          <button type="button" data-text="stress-button">Run again</button>
         </figcaption>
       </figure>
       <div class="text">
-        <h3>Reverse stress testing</h3>
-        <p class="where">USAA, Quantitative Risk Analyst Intern<br>Summer 2024</p>
-        <p>
+        <h3 data-text="stress-title">Reverse stress testing</h3>
+        <p class="where" data-text="stress-where">USAA, Quantitative Risk Analyst Intern<br>Summer 2024</p>
+        <p data-text="stress">
           I created a Python framework that automates more than 50,000 reverse stress-testing scenarios.
           It identified the company’s largest risk exposures and eliminated over 200 hours of manual analysis.
         </p>
@@ -373,89 +388,90 @@
 
   <!-- ==================== PROJECTS ==================== -->
   <section id="projects" class="part">
-    <h2>Projects</h2>
+    <h2 data-text="projects">Projects</h2>
 
     <article id="one-shot-opd" class="project" data-topics="machine-learning">
       <figure data-figure="one-example">
         <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
         <figcaption>
-          <span class="hint">In the paper, one example led to 143 of 200 kinds of situations.</span>
-          <button type="button">Run again</button>
+          <span class="hint" data-text="opd-hint">In the paper, one example led to 143 of 200 kinds of situations.</span>
+          <button type="button" data-text="opd-button">Run again</button>
         </figcaption>
       </figure>
       <div class="text">
-        <h3>Training a language model on one example</h3>
-        <p class="where">With Steven (I-Min) Chen, DS 6340: Generative AI Models<br>Fall 2026</p>
-        <p>
+        <h3 data-text="opd-title">Training a language model on one example</h3>
+        <p class="where" data-text="opd-where">With Steven (I-Min) Chen, DS 6340: Generative AI Models<br>Fall 2026</p>
+        <p data-text="opd">
           We presented a 2026 paper on one-shot on-policy distillation, where a small language model keeps improving
           from a single training question. I built an interactive demo that simulates the training in the browser,
           and wrote the core training step in PyTorch.
         </p>
         <ul class="project-links">
-          <li><a href="https://github.com/cvnnix/genai-one-shot-on-policy-distillation"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> Code</a></li>
-          <li><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/"><svg class="icon" aria-hidden="true"><use href="#icon-world"/></svg> Live demo</a></li>
-          <li><a href="https://youtu.be/o7Y2F0s0xmc"><svg class="icon" aria-hidden="true"><use href="#icon-player-play"/></svg> Video</a></li>
-          <li><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html"><svg class="icon" aria-hidden="true"><use href="#icon-presentation"/></svg> Slides</a></li>
-          <li><a href="https://arxiv.org/abs/2609.04172"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"/></svg> Paper</a></li>
+          <li><a href="https://github.com/cvnnix/genai-one-shot-on-policy-distillation" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> <span data-text="link-code">Code</span></a></li>
+          <li><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-world"/></svg> <span data-text="link-demo">Live demo</span></a></li>
+          <li><a href="https://youtu.be/o7Y2F0s0xmc" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-player-play"/></svg> <span data-text="link-video">Video</span></a></li>
+          <li><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-presentation"/></svg> <span data-text="link-slides">Slides</span></a></li>
+          <li><a href="https://arxiv.org/abs/2609.04172" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"/></svg> <span data-text="link-paper">Paper</span></a></li>
         </ul>
       </div>
     </article>
 
-    <p class="more"><a href="https://github.com/cvnnix?tab=repositories"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> See all my code on GitHub</a></p>
+    <p class="more"><a href="https://github.com/cvnnix?tab=repositories" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> <span data-text="more-code">See all my code on GitHub</span></a></p>
   </section>
 
   <!-- ==================== MISC ==================== -->
   <section id="misc" class="part">
-    <h2>Misc</h2>
+    <h2 data-text="misc">Misc</h2>
 
     <div class="hobby">
-      <h3>Reading</h3>
-      <p>I love to read, and I absolutely love Alexandre Dumas, especially <em>The Three Musketeers</em>.</p>
+      <h3 data-text="reading">Reading</h3>
+      <p data-text="reading-text">I love to read, and I absolutely love Alexandre Dumas, especially <em>The Three Musketeers</em>.</p>
       <figure id="books">
         <svg role="group" aria-label="Bookshelf"></svg>
-        <figcaption>
-          <span class="hint" role="status">Pull out a book.</span>
-          <button type="button">Surprise me</button>
+        <figcaption role="status">
+          <b class="book-title"></b>
+          <span class="hint"></span>
+          <button type="button" data-text="books-button">Surprise me</button>
         </figcaption>
       </figure>
     </div>
 
     <div class="hobby">
       <h3>
-        Music
+        <span data-text="music">Music</span>
         <button type="button" class="sound">
           <svg class="icon on" aria-hidden="true"><use href="#icon-volume"/></svg>
           <svg class="icon off" aria-hidden="true"><use href="#icon-volume-off"/></svg>
           <span>Sound on</span>
         </button>
       </h3>
-      <p>I play piano and violin. I listen to a lot of R&amp;B, and honestly any type of music.</p>
+      <p data-text="music-text">I play piano and violin. I listen to a lot of R&amp;B, and honestly any type of music.</p>
       <div class="instruments">
         <figure id="piano">
           <svg viewBox="12 0 296 106" role="group" aria-label="Piano"></svg>
           <figcaption>
-            <span class="hint">Piano: play the keys. <span class="keyboard-hint"><b>Hint:</b> use your keyboard, A to K.</span></span>
-            <button type="button">Play a tune</button>
+            <span class="hint" data-text="piano-hint">Piano: play the keys. <span class="keyboard-hint"><b>Hint:</b> use your keyboard, A to K.</span></span>
+            <button type="button" data-text="play-tune">Play a tune</button>
           </figcaption>
         </figure>
         <figure id="violin">
           <svg viewBox="12 43 296 104" role="group" aria-label="Violin"></svg>
           <figcaption>
-            <span class="hint">Violin: run across the strings.</span>
-            <button type="button">Play a tune</button>
+            <span class="hint" data-text="violin-hint">Violin: run across the strings.</span>
+            <button type="button" data-text="play-tune">Play a tune</button>
           </figcaption>
         </figure>
       </div>
     </div>
 
     <div class="hobby">
-      <h3>Gym</h3>
-      <p>I also enjoy going to the gym.</p>
+      <h3 data-text="gym">Gym</h3>
+      <p data-text="gym-text">I also enjoy going to the gym.</p>
       <figure id="squat">
         <svg role="group" aria-label="A squat, drawn one moment at a time"></svg>
         <figcaption>
-          <span class="hint" role="status">One squat, moment by moment. The red line is the path of the bar.</span>
-          <button type="button">Do a rep</button>
+          <span class="hint" role="status" data-text="squat-hint">One squat, moment by moment. The red line is the path of the bar.</span>
+          <button type="button" data-text="squat-button">Do a rep</button>
         </figcaption>
       </figure>
     </div>
@@ -486,8 +502,10 @@
   <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></symbol>
 </svg>
 
-<script src="js/main.js?v=2"></script>
-<script src="js/figures.js?v=2"></script>
-<script src="js/misc.js?v=2"></script>
+<script src="js/translations.js?v=3"></script>
+<script src="js/language.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
+<script src="js/figures.js?v=3"></script>
+<script src="js/misc.js?v=3"></script>
 </body>
 </html>

@@ -10,8 +10,8 @@
   --muted: #6a635e;      /* dates, captions and other quiet text */
   --soft: #a59d96;       /* timeline lines and figure axes */
   --rule: #ddd8d3;       /* thin divider lines */
-  --serif: "Source Serif", Georgia, serif;
-  --sans: "Source Sans", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif", Georgia, "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", SimSun, serif;
+  --sans: "Source Sans", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
 
 .dark {
@@ -125,6 +125,7 @@ button {
 .tabs a {
   margin-bottom: -1px;
   padding: 0.95rem 0 0.75rem;
+  white-space: nowrap;
   text-decoration: none;
   border-bottom: 2px solid transparent;
 }
@@ -162,24 +163,26 @@ button {
 .facts li { display: flex; gap: 0.75rem; line-height: 1.45; }
 .facts li + li { margin-top: 0.75rem; }
 .facts .icon { margin-top: 0.15rem; }
+.facts b { font-weight: 400; }
+.facts a { color: var(--accent); }
 .facts span { display: block; font-family: var(--sans); font-size: 0.9688rem; color: var(--muted); }
 
 /* ==================== TOPIC PICKER ==================== */
 
-.topic-list { display: flex; flex-wrap: wrap; gap: 0.1rem 1.4rem; margin-top: -0.4rem; }
+.topic-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .topic-list button {
-  padding: 0.3rem 0;
-  color: var(--accent);
-  text-decoration: underline 1px;
-  text-underline-offset: 0.25em;
+  padding: 0.4rem 0.8rem;
+  line-height: 1.35;
+  border: 1px solid var(--soft);
+  border-radius: 3px;
 }
-.topic-list button:hover { text-decoration-thickness: 2px; }
+.topic-list button:hover { color: var(--accent); border-color: var(--accent); }
 .topic-list button[aria-pressed="true"] {
-  font-weight: 600;
-  color: var(--text);
-  text-decoration: underline 2px var(--accent);
+  color: var(--background);
+  background: var(--accent);
+  border-color: var(--accent);
 }
-.topic-status { margin-top: 0.4rem; color: var(--muted); }
+.topic-status { margin-top: 0.9rem; color: var(--muted); }
 .show-all { margin-left: 0.4rem; color: var(--text); text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* ==================== RESEARCH, WORK, PROJECTS AND MISC ==================== */
@@ -215,15 +218,23 @@ article[hidden] { display: none; }
 .sound .off, .sound.muted .on { display: none; }
 .sound.muted .off { display: block; }
 
-#books { max-width: 25rem; }
-#squat { max-width: 31rem; }
-.instruments { display: grid; grid-template-columns: 16.5rem 16.5rem; gap: 2.5rem; }
+/* The shelf, with the chosen book described to its right */
+#books { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; gap: 2.5rem; align-items: end; }
+#books figcaption { margin: 0; font-size: 1rem; line-height: 1.5; }
+.book-title { display: block; margin-bottom: 0.25rem; font-size: 1.0625rem; line-height: 1.35; color: var(--text); }
+#books .hint { display: block; }
+#books button { margin-top: 0.6rem; }
+
+.instruments { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 20rem); justify-content: space-between; gap: 2.5rem; }
+.keyboard-hint { display: block; }
 @media (hover: none) {
   .keyboard-hint { display: none; } /* phones and tablets */
 }
 
 figcaption { margin-top: 0.6rem; font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
 figcaption button {
+  display: block; /* on its own line */
+  margin-top: 0.15rem;
   padding: 0.15rem 0;
   color: var(--accent);
   white-space: nowrap;
@@ -282,6 +293,7 @@ figure .headline { font: 400 14px var(--serif); }
 .book:hover > g { transform: translateY(-4px); }
 .book.out > g { transform: translateY(-14px); color: var(--accent); stroke: currentColor; }
 figure .book text { font: 400 14.5px var(--serif); }
+.book .upright { writing-mode: vertical-rl; letter-spacing: 0.1em; }
 
 /* Piano and violin */
 #piano svg { touch-action: manipulation; }
@@ -340,7 +352,13 @@ figure .book text { font: 400 14.5px var(--serif); }
 
 .contact { font-size: 1rem; }
 .contact h2 { font: 600 1rem/1.4 var(--sans); }
-.contact ul { display: grid; grid-template-columns: max-content max-content; gap: 0.35rem 1.75rem; margin-top: 0.4rem; }
+.contact ul { display: grid; justify-items: start; gap: 0.15rem; margin-top: 0.3rem; }
+
+.languages { display: flex; align-items: center; gap: 0.9rem; margin-top: 0.9rem; font-size: 1rem; }
+.languages .icon { margin-right: -0.45rem; }
+.languages a { color: var(--muted); text-decoration: none; }
+.languages a:hover { color: var(--accent); text-decoration: underline 1px; }
+.languages a[aria-current] { color: var(--text); text-decoration: underline 2px var(--accent); text-underline-offset: 0.3em; }
 
 /* ==================== TIMELINE ==================== */
 /* js/main.js sets --start, --length and --column from the dates in index.html */
@@ -370,15 +388,15 @@ figure .book text { font: 400 14.5px var(--serif); }
     position: sticky;
     top: 0;
     height: 100vh;
-    padding: 1.75rem 1rem 1.25rem 2.5rem;
+    padding: 1.75rem 1rem 1rem 2.5rem;
     font-size: 0.9063rem;
   }
   .timeline {
     position: relative;
     display: grid;
     grid-template-columns: 4.95rem 8.25rem 1fr; /* Education, Research, Work */
-    height: clamp(13rem, calc(100vh - 21.25rem), 24rem); /* shrinks so the sidebar always fits */
-    margin: 3.5rem 0 1.75rem 2.9rem;
+    height: clamp(11rem, calc(100vh - 27rem), 24rem); /* shrinks so the sidebar always fits */
+    margin: 3.4rem 0 1.4rem 2.9rem;
   }
   .years { inset: 0; }
   .years span { left: -2.9rem; bottom: var(--start); transform: translateY(50%); }
@@ -420,7 +438,8 @@ figure .book text { font: 400 14.5px var(--serif); }
   .sidebar { display: contents; }
   .profile { padding: 1.75rem 1.25rem 1rem; }
   .photo { width: 5.5rem; height: 5.5rem; }
-  .contact { padding: 0 1.25rem 1.25rem; }
+  .contact { padding: 0 1.25rem; }
+  .languages { padding: 0 1.25rem 1.25rem; }
   .timeline { position: relative; order: 3; padding: 0.4rem 1.25rem 1.6rem; font-size: 0.875rem; }
   main { order: 4; width: 100%; max-width: 46rem; padding: 0 1.25rem 4rem; }
 
@@ -450,10 +469,11 @@ figure .book text { font: 400 14.5px var(--serif); }
   .text { grid-column: 1; }
   article figure { max-width: 17.5rem; }
   .instruments { grid-template-columns: minmax(0, 17.5rem); gap: 2rem; }
+  #books { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
 }
 
 @media (max-width: 40rem) {
-  .tabs { gap: 0.8rem; margin: 0 -1.25rem; padding: 0 1.25rem; font-size: 0.9375rem; }
+  .tabs { gap: 0.75rem; margin: 0 -1.25rem; padding: 0 1.25rem; font-size: 0.9375rem; }
   .facts { grid-template-columns: minmax(0, 1fr); }
 }
 

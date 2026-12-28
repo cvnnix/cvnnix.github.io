@@ -9,14 +9,14 @@
 
   // Words between *stars* are shown in red. mood: 1 is good news, -1 is bad news.
   const HEADLINES = [
-    { text: "Revenue *beats* on *strong* demand", mood: 1 },
-    { text: "Margins *improve* as costs ease", mood: 1 },
-    { text: "Guidance *raised* after *record* quarter", mood: 1 },
-    { text: "New product drives *solid* growth", mood: 1 },
-    { text: "Shares *fall* as outlook *weakens*", mood: -1 },
-    { text: "Company *warns* of slower sales", mood: -1 },
-    { text: "*Losses* widen despite cost cuts", mood: -1 },
-    { text: "Orders *slump* for a second month", mood: -1 },
+    { text: say("headline-1", "Revenue *beats* on *strong* demand"), mood: 1 },
+    { text: say("headline-2", "Margins *improve* as costs ease"), mood: 1 },
+    { text: say("headline-3", "Guidance *raised* after *record* quarter"), mood: 1 },
+    { text: say("headline-4", "New product drives *solid* growth"), mood: 1 },
+    { text: say("headline-5", "Shares *fall* as outlook *weakens*"), mood: -1 },
+    { text: say("headline-6", "Company *warns* of slower sales"), mood: -1 },
+    { text: say("headline-7", "*Losses* widen despite cost cuts"), mood: -1 },
+    { text: say("headline-8", "Orders *slump* for a second month"), mood: -1 },
   ];
 
   /* ---------- Helpers ---------- */
@@ -81,7 +81,7 @@
         const mood = chosen.reduce((sum, headline) => sum + headline.mood, 0);
 
         const words = chosen.map((headline, i) =>
-          label(LEFT, 26 + i * 21, headline.text.replace(/\*(\w+)\*/g, '<tspan class="red">$1</tspan>'), "headline")
+          label(LEFT, 26 + i * 21, headline.text.replace(/\*([^*]+)\*/g, '<tspan class="red">$1</tspan>'), "headline")
         );
 
         let wobble = 0;
@@ -207,7 +207,9 @@
         if (!filled.length) return;
         filled.forEach((gap) => gap.setAttribute("class", "fill red"));
         const left = gaps.length - filled.length;
-        hint.textContent = left ? `${left} ${left === 1 ? "gap" : "gaps"} left.` : "No gaps left. Nice work!";
+        if (left === 0) hint.textContent = say("no-gaps", "No gaps left. Nice work!");
+        else if (left === 1) hint.textContent = say("gap", "{count} gap left.", { count: left });
+        else hint.textContent = say("gaps", "{count} gaps left.", { count: left });
       });
 
       return () => {
@@ -285,8 +287,8 @@
           line(past, 1.2),
           `<path class="red" d="${path(future)}" stroke-width="1.4"/>`,
           dot(future.at(-1)),
-          label(nowX - 7, 24, "past", "soft align-end"),
-          label(nowX + 7, 24, "forecast", "soft"),
+          label(nowX - 7, 24, say("past", "past"), "soft align-end"),
+          label(nowX + 7, 24, say("future", "forecast"), "soft"),
         ]);
       }
 
@@ -312,8 +314,8 @@
           axis,
           line(curve(centerA), 1.2),
           line(curve(centerB), 1.2, "red"),
-          label(centerA, 44, "group A", "align-middle"),
-          label(centerB, labelsCollide ? 30 : 44, "group B", "align-middle red"),
+          label(centerA, 44, say("group-a", "group A"), "align-middle"),
+          label(centerB, labelsCollide ? 30 : 44, say("group-b", "group B"), "align-middle red"),
         ]);
       }
 
