@@ -34,7 +34,9 @@
   </script>
 
   <link rel="icon" href="favicon.svg">
-  <link rel="stylesheet" href="css/style.css">
+  <!-- After editing a CSS or JS file, raise its ?v= number here (and at the bottom of this page).
+       That makes browsers load the new version instead of a saved old one. -->
+  <link rel="stylesheet" href="css/style.css?v=2">
 
   <!-- Picks dark or light mode before the page appears, so it doesn't flash -->
   <script>
@@ -59,7 +61,8 @@
     </div>
     <div>
       <h1>Connie Kang</h1>
-      <p>Graduate Student<br>Vanderbilt University</p>
+      <p class="role">Graduate Student</p>
+      <p class="school">Vanderbilt University</p>
     </div>
   </div>
 
@@ -92,8 +95,8 @@
 
   <div class="contact">
     <h2>Contact</h2>
-    <p class="location"><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"/></svg> Nashville, Tennessee</p>
     <ul>
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"/></svg> Nashville, Tennessee</li>
       <li><a href="mailto:connie.l.kang@vanderbilt.edu"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> Email</a></li>
       <li><a href="https://www.linkedin.com/in/connie-kang-n1"><svg class="icon" aria-hidden="true"><use href="#icon-brand-linkedin"/></svg> LinkedIn</a></li>
       <li><a href="https://github.com/cvnnix"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> GitHub</a></li>
@@ -418,13 +421,20 @@
     </div>
 
     <div class="hobby">
-      <h3>Music</h3>
+      <h3>
+        Music
+        <button type="button" class="sound">
+          <svg class="icon on" aria-hidden="true"><use href="#icon-volume"/></svg>
+          <svg class="icon off" aria-hidden="true"><use href="#icon-volume-off"/></svg>
+          <span>Sound on</span>
+        </button>
+      </h3>
       <p>I play piano and violin. I listen to a lot of R&amp;B, and honestly any type of music.</p>
-      <div class="side-by-side">
+      <div class="instruments">
         <figure id="piano">
           <svg viewBox="12 0 296 106" role="group" aria-label="Piano"></svg>
           <figcaption>
-            <span class="hint">Piano: play the keys.</span>
+            <span class="hint">Piano: play the keys. <span class="keyboard-hint"><b>Hint:</b> use your keyboard, A to K.</span></span>
             <button type="button">Play a tune</button>
           </figcaption>
         </figure>
@@ -464,6 +474,8 @@
   <symbol id="icon-brand-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></symbol>
   <symbol id="icon-sun" viewBox="0 0 24 24"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></symbol>
   <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></symbol>
+  <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M15 8a5 5 0 0 1 0 8" /><path d="M17.7 5a9 9 0 0 1 0 14" /><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /></symbol>
+  <symbol id="icon-volume-off" viewBox="0 0 24 24"><path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464" /><path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615" /><path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664" /><path d="M3 3l18 18" /></symbol>
   <symbol id="icon-school" viewBox="0 0 24 24"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" /><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></symbol>
   <symbol id="icon-presentation" viewBox="0 0 24 24"><path d="M3 4l18 0" /><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10" /><path d="M12 16l0 4" /><path d="M9 20l6 0" /><path d="M8 12l3 -3l2 2l3 -3" /></symbol>
   <symbol id="icon-code" viewBox="0 0 24 24"><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></symbol>
@@ -474,8 +486,8 @@
   <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></symbol>
 </svg>
 
-<script src="js/main.js"></script>
-<script src="js/figures.js"></script>
-<script src="js/misc.js"></script>
+<script src="js/main.js?v=2"></script>
+<script src="js/figures.js?v=2"></script>
+<script src="js/misc.js?v=2"></script>
 </body>
 </html>

@@ -51,7 +51,7 @@
 html {
   color-scheme: light;
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem; /* room for the tabs when jumping to a section */
+  scroll-padding-top: 3rem; /* room for the tabs when jumping to a section */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -89,23 +89,23 @@ button {
 .sidebar, .tabs, .where, .topic-list, .topic-status, .project-links, .more { font-family: var(--sans); }
 .sidebar h1 { font-family: var(--serif); }
 
-/* Icons take the size and color of the text around them */
+/* Every icon is the same size and color */
 .icon {
   flex: none;
-  width: 1.2em;
-  height: 1.2em;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-  vertical-align: -0.22em;
+  vertical-align: middle;
 }
 
 /* Rows of links with icons */
-.contact ul, .project-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
-.contact a, .project-links a, .more a { display: inline-flex; align-items: center; gap: 0.35rem; }
-.contact a .icon, .project-links .icon, .more .icon { color: var(--accent); }
+.project-links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+.contact li, .contact a, .project-links a, .more a { display: inline-flex; align-items: center; gap: 0.45rem; }
 .contact a, .project-links a, .more a { text-decoration: none; }
 .contact a:hover, .project-links a:hover, .more a:hover { color: var(--accent); text-decoration: underline 1px; }
 
@@ -131,21 +131,25 @@ button {
 .tabs a:hover { color: var(--accent); }
 .tabs a.here { border-color: var(--accent); }
 
-.mode { margin-left: auto; padding: 0.6rem 0.25rem; font-size: 1.1rem; line-height: 1; color: var(--muted); }
-.mode:hover { color: var(--accent); }
+.mode { margin-left: auto; padding: 0.6rem 0.25rem; line-height: 1; }
 .mode .moon, .dark .mode .sun { display: none; } /* sun in light mode, moon in dark mode */
 .dark .mode .moon { display: inline; }
 
 /* ==================== SECTIONS ==================== */
-/* Every section has the same heading, line and space around it */
+/* Every section has the same heading, and a line between it and the one before */
 
-.part { margin-top: 4rem; }
+.part { margin-top: 3.25rem; padding-top: 2.25rem; border-top: 1px solid var(--rule); }
 .part[hidden] { display: none; }
-#about { margin-top: 2rem; }
+#about { margin-top: 0; padding-top: 2rem; border-top: 0; } /* the tabs already have a line */
 .part > h2 {
   margin-bottom: 1.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--rule);
+}
+.part > h2::after { /* the short line under each heading */
+  content: "";
+  display: block;
+  width: 2.25rem;
+  margin-top: 0.55rem;
+  border-top: 2px solid var(--accent);
 }
 
 /* About */
@@ -157,7 +161,7 @@ button {
 .facts h3 { margin-bottom: 0.6rem; }
 .facts li { display: flex; gap: 0.75rem; line-height: 1.45; }
 .facts li + li { margin-top: 0.75rem; }
-.facts .icon { width: 1.35rem; height: 1.35rem; margin-top: 0.1rem; color: var(--accent); }
+.facts .icon { margin-top: 0.15rem; }
 .facts span { display: block; font-family: var(--sans); font-size: 0.9688rem; color: var(--muted); }
 
 /* ==================== TOPIC PICKER ==================== */
@@ -187,6 +191,7 @@ article {
   align-items: start;
   margin-top: 2.5rem;
 }
+article { scroll-margin-top: 1.5rem; }
 article[hidden] { display: none; }
 .part > h2 + article { margin-top: 0; }
 .text { grid-column: 2; } /* keeps text lined up if a project has no figure */
@@ -194,9 +199,28 @@ article[hidden] { display: none; }
 .project-links { margin-top: 0.75rem; }
 .more { margin-top: 2.5rem; }
 
-.hobby + .hobby { margin-top: 3.5rem; }
-.hobby p { margin: 0.25rem 0 1.5rem; }
-.side-by-side { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end; }
+.hobby + .hobby { margin-top: 2.75rem; }
+.hobby p { margin: 0.25rem 0 1.25rem; }
+/* Sound button beside "Music" */
+.sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.6rem;
+  font: 400 0.9375rem/1 var(--sans);
+  color: var(--muted);
+  vertical-align: middle;
+}
+.sound:hover { color: var(--accent); }
+.sound .off, .sound.muted .on { display: none; }
+.sound.muted .off { display: block; }
+
+#books { max-width: 25rem; }
+#squat { max-width: 31rem; }
+.instruments { display: grid; grid-template-columns: 16.5rem 16.5rem; gap: 2.5rem; }
+@media (hover: none) {
+  .keyboard-hint { display: none; } /* phones and tablets */
+}
 
 figcaption { margin-top: 0.6rem; font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
 figcaption button {
@@ -257,7 +281,7 @@ figure .headline { font: 400 14px var(--serif); }
 .book > g { transition: transform 0.25s ease-out; }
 .book:hover > g { transform: translateY(-4px); }
 .book.out > g { transform: translateY(-14px); color: var(--accent); stroke: currentColor; }
-figure .book text { font: 400 13.5px var(--serif); }
+figure .book text { font: 400 14.5px var(--serif); }
 
 /* Piano and violin */
 #piano svg { touch-action: manipulation; }
@@ -296,7 +320,10 @@ figure .book text { font: 400 13.5px var(--serif); }
 /* ==================== PROFILE AND CONTACT ==================== */
 
 .profile { display: flex; align-items: center; gap: 1.1rem; }
-.profile p { margin-top: 0.35rem; font-size: 1rem; line-height: 1.35; color: var(--muted); }
+.role, .school { font-size: 1.0625rem; line-height: 1.45; }
+.role { margin-top: 0.4rem; color: var(--muted); }
+.school { color: var(--accent); }
+
 .photo {
   position: relative;
   flex: none;
@@ -305,16 +332,15 @@ figure .book text { font: 400 13.5px var(--serif); }
   width: 6.5rem;
   height: 6.5rem;
   overflow: hidden;
-  color: var(--soft);
   border: 1px solid var(--rule);
   border-radius: 50%;
 }
-.photo .icon { width: 3rem; height: 3rem; stroke-width: 1; }
+.photo .icon { width: 2.75rem; height: 2.75rem; color: var(--soft); stroke-width: 1; }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .contact { font-size: 1rem; }
-.contact h2 { font-size: inherit; font-family: inherit; }
-.location { margin: 0.35rem 0 0.3rem; color: var(--muted); }
+.contact h2 { font: 600 1rem/1.4 var(--sans); }
+.contact ul { display: grid; grid-template-columns: max-content max-content; gap: 0.35rem 1.75rem; margin-top: 0.4rem; }
 
 /* ==================== TIMELINE ==================== */
 /* js/main.js sets --start, --length and --column from the dates in index.html */
@@ -344,17 +370,15 @@ figure .book text { font: 400 13.5px var(--serif); }
     position: sticky;
     top: 0;
     height: 100vh;
-    overflow-y: auto; /* scrolls by itself on very short screens */
-    padding: 2rem 1rem 1.5rem 2.5rem;
+    padding: 1.75rem 1rem 1.25rem 2.5rem;
     font-size: 0.9063rem;
   }
   .timeline {
     position: relative;
     display: grid;
     grid-template-columns: 4.95rem 8.25rem 1fr; /* Education, Research, Work */
-    height: min(24rem, calc(100vh - 22rem));
-    min-height: 17rem;
-    margin: 4rem 0 2rem 2.9rem;
+    height: clamp(13rem, calc(100vh - 21.25rem), 24rem); /* shrinks so the sidebar always fits */
+    margin: 3.5rem 0 1.75rem 2.9rem;
   }
   .years { inset: 0; }
   .years span { left: -2.9rem; bottom: var(--start); transform: translateY(50%); }
@@ -378,7 +402,7 @@ figure .book text { font: 400 13.5px var(--serif); }
     border-radius: 50%;
     background: inherit;
   }
-  .track a span { position: absolute; top: -0.32rem; left: 0.75rem; line-height: 1.1; white-space: nowrap; }
+  .track a span { position: absolute; top: calc(-0.32rem - var(--nudge, 0px)); left: 0.75rem; line-height: 1.1; white-space: nowrap; }
   .research a span { left: calc(1.25rem - var(--column) * 0.55rem); }
   .track a:hover span { text-decoration: underline; }
 }
@@ -425,7 +449,7 @@ figure .book text { font: 400 13.5px var(--serif); }
   article { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 3rem; }
   .text { grid-column: 1; }
   article figure { max-width: 17.5rem; }
-  .side-by-side { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  .instruments { grid-template-columns: minmax(0, 17.5rem); gap: 2rem; }
 }
 
 @media (max-width: 40rem) {

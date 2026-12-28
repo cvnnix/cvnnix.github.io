@@ -58,6 +58,20 @@
     }
   }
 
+  // On short screens, moves names up a little so they don't overlap
+  function spaceOutNames() {
+    all(".track").forEach((track) => {
+      let previousTop = Infinity;
+      all("a", track)
+        .sort((a, b) => b.offsetTop - a.offsetTop) // lowest first
+        .forEach((entry) => {
+          const top = Math.min(entry.offsetTop, previousTop - 16);
+          entry.style.setProperty("--nudge", `${entry.offsetTop - top}px`);
+          previousTop = top;
+        });
+    });
+  }
+
   // The ids of the projects that a timeline entry stands for
   function covers(entry) {
     return [entry.hash.slice(1), ...(entry.dataset.also || "").split(" ")];
@@ -71,7 +85,7 @@
 
   function highlight() {
     waiting = false;
-    const readingLine = 190; // pixels from the top of the window
+    const readingLine = 170; // pixels from the top of the window
     const isAbove = (element) => element.getBoundingClientRect().top < readingLine;
     const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
 
@@ -170,8 +184,12 @@
   /* ---------- Start ---------- */
 
   drawTimeline();
+  spaceOutNames();
   setMode(page.classList.contains("dark"));
   highlight();
   addEventListener("scroll", highlightSoon, { passive: true });
-  addEventListener("resize", highlightSoon);
+  addEventListener("resize", () => {
+    spaceOutNames();
+    highlightSoon();
+  });
 })();

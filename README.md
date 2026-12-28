@@ -28,6 +28,9 @@ The other files rarely need changes:
 2. Make the change.
 3. Click **Commit changes**.
 
+**If you edit a CSS or JS file,** also raise its number in `index.html`, for example from `style.css?v=2` to `style.css?v=3`.
+Otherwise people may see the old version for a while, because browsers save these files.
+
 To see changes before publishing, download the repository and double-click `index.html`.
 
 ## Adding a project

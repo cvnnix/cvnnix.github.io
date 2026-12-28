@@ -3,18 +3,18 @@
   /* ---------- Things you might want to change ---------- */
 
   // The first book starts pulled off the shelf. The shelf shows as many books as fit
-  // on the screen, so put favorites first. Sizes are in pixels.
+  // on the screen, so put favorites first. Sizes are in the drawing's units.
   const BOOKS = [
-    { title: "The Three Musketeers", about: "1844. Young d’Artagnan rides to Paris and befriends three swordsmen.", width: 44, height: 176 },
-    { title: "Twenty Years After", about: "1845. The musketeers reunite, older and on opposite sides.", width: 38, height: 160 },
-    { title: "The Vicomte de Bragelonne", about: "1847. The last musketeer story, with the man in the iron mask.", width: 50, height: 204 },
-    { title: "The Count of Monte Cristo", about: "1844. A sailor is wrongly jailed, escapes, and plans his revenge.", width: 58, height: 196 },
-    { title: "La Reine Margot", about: "1845. A royal wedding turns deadly in 16th-century France.", width: 36, height: 154 },
-    { title: "The Black Tulip", about: "1850. A prisoner tries to grow a perfect black flower.", width: 32, height: 142 },
-    { title: "The Corsican Brothers", about: "1844. Twin brothers feel each other’s pain, even far apart.", width: 34, height: 172 },
-    { title: "The Queen’s Necklace", about: "1849. A scandal over a diamond necklace hurts Marie Antoinette.", width: 46, height: 180 },
-    { title: "The Knight of Maison-Rouge", about: "1845. A plot to rescue Marie Antoinette from prison.", width: 42, height: 208 },
-    { title: "Chicot the Jester", about: "1846. A quick-witted jester looks out for King Henri III.", width: 38, height: 158 },
+    { title: "The Three Musketeers", about: "1844. Young d’Artagnan rides to Paris and befriends three swordsmen.", width: 44, height: 192 },
+    { title: "Twenty Years After", about: "1845. The musketeers reunite, older and on opposite sides.", width: 38, height: 176 },
+    { title: "The Vicomte de Bragelonne", about: "1847. The last musketeer story, with the man in the iron mask.", width: 50, height: 220 },
+    { title: "The Count of Monte Cristo", about: "1844. A sailor is wrongly jailed, escapes, and plans his revenge.", width: 58, height: 212 },
+    { title: "La Reine Margot", about: "1845. A royal wedding turns deadly in 16th-century France.", width: 36, height: 170 },
+    { title: "The Black Tulip", about: "1850. A prisoner tries to grow a perfect black flower.", width: 32, height: 158 },
+    { title: "The Corsican Brothers", about: "1844. Twin brothers feel each other’s pain, even far apart.", width: 34, height: 188 },
+    { title: "The Queen’s Necklace", about: "1849. A scandal over a diamond necklace hurts Marie Antoinette.", width: 46, height: 196 },
+    { title: "The Knight of Maison-Rouge", about: "1845. A plot to rescue Marie Antoinette from prison.", width: 42, height: 224 },
+    { title: "Chicot the Jester", about: "1846. A quick-witted jester looks out for King Henri III.", width: 38, height: 174 },
   ];
 
   // Tunes are lists of [note, beats]. Notes count up from middle C, which is 0.
@@ -45,10 +45,12 @@
     };
   }
 
-  // Makes one unit in the drawing equal one pixel, so text and lines stay the same size
-  // on every screen. Returns the width.
+  // How big the bookshelf and squat are drawn. 1 is full size.
+  const SCALE = 0.72;
+
+  // Keeps drawings the same size on every screen, and returns how much width there is to fill
   function fitToScreen(svg, height) {
-    const width = Math.round(svg.parentElement.clientWidth);
+    const width = Math.round(svg.parentElement.clientWidth / SCALE);
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     return width;
   }
@@ -58,7 +60,7 @@
   /* ---------- Bookshelf ---------- */
 
   const shelf = getFigure("books");
-  const shelfHeight = 232;
+  const shelfHeight = 248;
   let pulledOut = BOOKS[0];
 
   function drawShelf() {
@@ -74,7 +76,7 @@
       used += book.width + gap;
     }
 
-    let x = (width - used + gap) / 2;
+    let x = 10;
     const drawings = books.map((book) => {
       const top = shelfHeight - 1.5 - book.height;
       const bands = [top + 10, top + 14, top + book.height - 12].map((y) => `M${x} ${y}h${book.width}`).join("");
@@ -117,11 +119,43 @@
   /* ---------- Sound ---------- */
 
   let audio = null; // browsers only allow sound after a click
+  let speaker = null; // every sound goes through this, so it can be muted
+  let muted = false;
 
   function getAudio() {
-    audio = audio || new AudioContext();
+    if (!audio) {
+      audio = new AudioContext();
+      speaker = audio.createGain();
+      speaker.gain.value = muted ? 0 : 1;
+      speaker.connect(audio.destination);
+    }
     if (audio.state === "suspended") audio.resume();
     return audio;
+  }
+
+  const soundButton = document.querySelector(".sound");
+
+  function setMuted(value) {
+    muted = value;
+    if (speaker) speaker.gain.value = muted ? 0 : 1;
+    soundButton.classList.toggle("muted", muted);
+    soundButton.setAttribute("aria-pressed", muted);
+    soundButton.title = muted ? "Turn sound on" : "Mute sound";
+    soundButton.querySelector("span").textContent = muted ? "Sound off" : "Sound on";
+  }
+
+  // Remembers the choice for the next visit
+  soundButton.addEventListener("click", () => {
+    setMuted(!muted);
+    try {
+      localStorage.setItem("muted", muted);
+    } catch (error) {}
+  });
+
+  try {
+    setMuted(localStorage.getItem("muted") === "true");
+  } catch (error) {
+    setMuted(false);
   }
 
   const frequency = (note) => 261.63 * 2 ** (note / 12);
@@ -186,7 +220,7 @@
     volume.gain.setValueAtTime(0, now);
     volume.gain.linearRampToValueAtTime(0.22, now + 0.008);
     volume.gain.exponentialRampToValueAtTime(0.001, now + 1.3);
-    volume.connect(context.destination);
+    volume.connect(speaker);
 
     // The note itself, plus two quieter overtones
     [[1, 1], [2, 0.3], [3, 0.12]].forEach(([multiple, loudness]) => {
@@ -271,7 +305,7 @@
     volume.gain.setValueAtTime(0.09, Math.max(now + 0.06, end - 0.08));
     volume.gain.linearRampToValueAtTime(0, end + 0.08);
 
-    tone.connect(soften).connect(volume).connect(context.destination);
+    tone.connect(soften).connect(volume).connect(speaker);
     [tone, vibrato].forEach((sound) => {
       sound.start(now);
       sound.stop(end + 0.1);
@@ -322,8 +356,8 @@
     });
     string.addEventListener("pointerenter", (event) => {
       if (violinPlayer.isPlaying()) return;
-      const soundIsOn = audio && audio.state === "running";
-      if (!soundIsOn) violin.hint.textContent = "Violin: click a string to turn on sound.";
+      const needsClick = !muted && !(audio && audio.state === "running");
+      if (needsClick) violin.hint.textContent = "Violin: click a string to turn on sound.";
       else if (event.pointerType === "mouse") playViolin(note, 0.7);
     });
   });
@@ -386,7 +420,7 @@
 
   function drawSquat() {
     squatWidth = fitToScreen(squat.svg, squatHeight);
-    const count = Math.max(3, Math.floor(squatWidth / 105));
+    const count = 2 * Math.floor((squatWidth / 98 - 1) / 2) + 1; // odd, so one is at the bottom
     const moments = Array.from({ length: count }, (_, i) => i / (count - 1));
     const barPath = Array.from({ length: 81 }, (_, i) => getPose(placeAt(i / 80), depthAt(i / 80)).bar);
 
