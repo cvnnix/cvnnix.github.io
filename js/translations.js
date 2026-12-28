@@ -148,7 +148,7 @@ const TRANSLATIONS = {
 
     // Misc
     "reading": "阅读",
-    "reading-text": "我喜欢读书，热爱大仲马的作品，尤其是《三个火枪手》。",
+    "reading-text": "我喜欢读书，特别热爱大仲马（《基督山伯爵》是我最喜欢的书）。",
     "books-button": "给我惊喜",
     "music": "音乐",
     "music-text": "我会弹钢琴和拉小提琴。我常听 R&amp;B，其实什么音乐都喜欢。",
@@ -364,7 +364,7 @@ const TRANSLATIONS = {
 
     // Misc
     "reading": "Lecture",
-    "reading-text": "J’aime lire, et j’adore Alexandre Dumas, surtout <em>Les Trois Mousquetaires</em>.",
+    "reading-text": "J’aime lire, et j’adore Alexandre Dumas (<em>Le Comte de Monte-Cristo</em> est mon livre préféré).",
     "books-button": "Surprenez-moi",
     "music": "Musique",
     "music-text": "Je joue du piano et du violon. J’écoute beaucoup de R&amp;B et, à vrai dire, tous les genres de musique.",

@@ -5,10 +5,10 @@
   // The first book starts pulled off the shelf. The shelf shows as many books as fit
   // on the screen, so put favorites first. Sizes are in the drawing's units.
   const BOOKS = [
+    { title: say("book-monte-cristo", "The Count of Monte Cristo"), about: say("book-monte-cristo-about", "1844. A sailor is wrongly jailed, escapes, and plans his revenge."), width: 70, height: 212 },
     { title: say("book-musketeers", "The Three Musketeers"), about: say("book-musketeers-about", "1844. Young d’Artagnan rides to Paris and befriends three swordsmen."), width: 53, height: 192 },
     { title: say("book-twenty-years", "Twenty Years After"), about: say("book-twenty-years-about", "1845. The musketeers reunite, older and on opposite sides."), width: 46, height: 176 },
     { title: say("book-bragelonne", "The Vicomte de Bragelonne"), about: say("book-bragelonne-about", "1847. The last musketeer story, with the man in the iron mask."), width: 60, height: 220 },
-    { title: say("book-monte-cristo", "The Count of Monte Cristo"), about: say("book-monte-cristo-about", "1844. A sailor is wrongly jailed, escapes, and plans his revenge."), width: 70, height: 212 },
     { title: say("book-margot", "La Reine Margot"), about: say("book-margot-about", "1845. A royal wedding turns deadly in 16th-century France."), width: 43, height: 170 },
     { title: say("book-tulip", "The Black Tulip"), about: say("book-tulip-about", "1850. A prisoner tries to grow a perfect black flower."), width: 38, height: 158 },
     { title: say("book-corsican", "The Corsican Brothers"), about: say("book-corsican-about", "1844. Twin brothers feel each other’s pain, even far apart."), width: 41, height: 188 },
