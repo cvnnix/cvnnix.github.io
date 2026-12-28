@@ -17,6 +17,9 @@
     { title: say("book-chicot", "Chicot the Jester"), about: say("book-chicot-about", "1846. A quick-witted jester looks out for King Henri III."), width: 46, height: 174 },
   ];
 
+  // Book colors, in order. They repeat along the shelf.
+  const COVERS = ["red", "blue", "rust", "plum"];
+
   // Tunes are lists of [note, beats]. Notes count up from middle C, which is 0.
   const PIANO_TUNE = {
     name: "Beethoven, Ode to Joy",
@@ -84,12 +87,12 @@
     const gap = smallestGap + clamp(spare / books.length, 0, 14);
 
     let x = 8;
-    const drawings = books.map((book) => {
+    const drawings = books.map((book, i) => {
       const top = shelfHeight - 1.5 - book.height;
       const bands = [top + 10, top + 14, top + book.height - 12].map((y) => `M${x} ${y}h${book.width}`).join("");
-      const drawing = `<g class="book ${book === pulledOut ? "out" : ""}" role="button" tabindex="0" aria-label="${book.title}">
+      const drawing = `<g class="book ${COVERS[i % COVERS.length]} ${book === pulledOut ? "out" : ""}" role="button" tabindex="0" aria-label="${book.title}">
         <g>
-          <rect class="paper" x="${x}" y="${top}" width="${book.width}" height="${book.height}"/>
+          <rect class="cover" x="${x}" y="${top}" width="${book.width}" height="${book.height}"/>
           <path d="${bands}" stroke-width=".7"/>
           ${drawTitle(book, x + book.width / 2, top)}
         </g>

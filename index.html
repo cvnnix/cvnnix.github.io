@@ -36,7 +36,7 @@
   <link rel="icon" href="favicon.svg">
   <!-- After editing a CSS or JS file, raise its ?v= number here (and at the bottom of this page).
        That makes browsers load the new version instead of a saved old one. -->
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 
   <!-- Picks dark or light mode before the page appears, so it doesn't flash -->
   <script>
@@ -71,7 +71,7 @@
   <nav class="timeline" aria-label="Timeline of education, research and work">
     <div class="years" aria-hidden="true"></div>
 
-    <div class="track">
+    <div class="track education">
       <span class="track-name" data-text="education">Education</span>
       <a href="#background" data-start="2026-08" data-end="2027-05"><span data-text="masters">M.S.</span></a>
       <a href="#background" data-start="2021-08" data-end="2025-05"><span data-text="bachelors">B.A.</span></a>
@@ -86,7 +86,7 @@
       <a href="#hku" data-start="2023-05" data-end="2023-08"><span data-text="hku-short">University of Hong Kong</span></a>
     </div>
 
-    <div class="track">
+    <div class="track work">
       <span class="track-name" data-text="work">Work</span>
       <a href="#forecast" data-also="bias" data-start="2025-06" data-end="2026-08"><span>USAA</span></a>
       <a href="#stress" data-start="2024-05" data-end="2024-08"><span data-text="usaa-intern">USAA intern</span></a>
@@ -119,16 +119,18 @@
 
     <div class="controls">
       <!-- The Chinese and French words are in js/translations.js -->
-      <label class="language-menu">
-        <svg class="icon" aria-hidden="true"><use href="#icon-language"/></svg>
-        <span class="language-name">English</span>
-        <svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
-        <select aria-label="Language">
-          <option value="en" lang="en">English</option>
-          <option value="zh" lang="zh-Hans">中文</option>
-          <option value="fr" lang="fr">Français</option>
-        </select>
-      </label>
+      <details class="language-menu">
+        <summary>
+          <svg class="icon" aria-hidden="true"><use href="#icon-language"/></svg>
+          <span class="language-name">English</span>
+          <svg class="icon chevron" aria-hidden="true"><use href="#icon-chevron-down"/></svg>
+        </summary>
+        <ul>
+          <li><a href="?lang=en" data-language="en" lang="en">English</a></li>
+          <li><a href="?lang=zh" data-language="zh" lang="zh-Hans">中文</a></li>
+          <li><a href="?lang=fr" data-language="fr" lang="fr">Français</a></li>
+        </ul>
+      </details>
       <button type="button" class="mode">
         <svg class="icon sun" aria-hidden="true"><use href="#icon-sun"/></svg>
         <svg class="icon moon" aria-hidden="true"><use href="#icon-moon"/></svg>
@@ -218,7 +220,7 @@
             <div><b data-text="french">French</b></div>
           </li>
         </ul>
-        <p class="memo" data-text="languages-memo">Psst! This whole site can switch between all three, just for funsies. Try the menu at the top of the page.</p>
+        <p class="memo" data-text="languages-memo">Psst! This whole site can switch between all three. Try the menu at the top of the page.</p>
       </div>
     </div>
   </section>
@@ -322,7 +324,7 @@
       <figure data-figure="market">
         <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
         <figcaption>
-          <span class="hint" data-text="hku-hint">Black days went up. Red days went down.</span>
+          <span class="hint" data-text="hku-hint">Blue days went up. Red days went down.</span>
           <button type="button" data-text="hku-button">New market</button>
         </figcaption>
       </figure>
@@ -454,7 +456,7 @@
   <section id="misc" class="part">
     <h2 data-text="misc">Misc</h2>
 
-    <div class="hobby">
+    <div class="hobby reading">
       <h3 data-text="reading">Reading</h3>
       <p data-text="reading-text">I love to read, and I absolutely love Alexandre Dumas, especially <em>The Three Musketeers</em>.</p>
       <figure id="books">
@@ -467,7 +469,7 @@
       </figure>
     </div>
 
-    <div class="hobby">
+    <div class="hobby music">
       <h3>
         <span data-text="music">Music</span>
         <button type="button" class="sound">
@@ -495,7 +497,7 @@
       </div>
     </div>
 
-    <div class="hobby">
+    <div class="hobby art">
       <h3 data-text="art">Art</h3>
       <p data-text="art-text">I’ve been making art since I was young, in all kinds of mediums: oil, acrylic, charcoal, pencil, and Chinese calligraphy and brush painting.</p>
       <figure id="art">
@@ -505,17 +507,25 @@
           <button type="button" data-medium="charcoal" data-text="charcoal">Charcoal</button>
           <button type="button" data-medium="oil" data-text="oil">Oil</button>
           <button type="button" data-medium="acrylic" data-text="acrylic">Acrylic</button>
+          <span class="paints">
+            <button type="button" data-paint="text"></button>
+            <button type="button" data-paint="red"></button>
+            <button type="button" data-paint="rust"></button>
+            <button type="button" data-paint="plum"></button>
+            <button type="button" data-paint="blue"></button>
+          </span>
         </div>
         <canvas role="img" aria-label="Sketch pad"></canvas>
         <figcaption>
-          <span class="hint" data-text="art-hint">Pick a medium and draw something.</span>
+          <span class="hint" data-text="art-hint">Pick a medium and a color, and draw something.</span>
+          <button type="button" class="undo" data-text="art-undo">Undo</button>
           <button type="button" class="bamboo" data-text="art-bamboo">Paint bamboo</button>
           <button type="button" class="clear" data-text="art-clear">Clear</button>
         </figcaption>
       </figure>
     </div>
 
-    <div class="hobby">
+    <div class="hobby gym">
       <h3 data-text="gym">Gym</h3>
       <p data-text="gym-text">I also enjoy going to the gym.</p>
       <figure id="squat">
@@ -558,11 +568,11 @@
   <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></symbol>
 </svg>
 
-<script src="js/translations.js?v=5"></script>
-<script src="js/language.js?v=5"></script>
-<script src="js/main.js?v=5"></script>
-<script src="js/figures.js?v=5"></script>
-<script src="js/misc.js?v=5"></script>
-<script src="js/art.js?v=5"></script>
+<script src="js/translations.js?v=6"></script>
+<script src="js/language.js?v=6"></script>
+<script src="js/main.js?v=6"></script>
+<script src="js/figures.js?v=6"></script>
+<script src="js/misc.js?v=6"></script>
+<script src="js/art.js?v=6"></script>
 </body>
 </html>

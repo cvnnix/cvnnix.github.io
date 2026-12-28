@@ -1,16 +1,20 @@
 /* The sketch pad in the Misc section. Visitors can draw with five art materials.
 
    A drawing is a list of strokes, kept so it can be redrawn when the window or colors change.
-   A stroke is { medium, points }, and a point is [x, y, width]. Only ink uses the width. */
+   A stroke is { medium, paint, points }, and a point is [x, y, width]. Only ink uses the width. */
 (() => {
   const figure = document.getElementById("art");
   const canvas = figure.querySelector("canvas");
   const pen = canvas.getContext("2d");
+  const paintButtons = [...figure.querySelectorAll("[data-paint]")];
+  const undoButton = figure.querySelector(".undo");
   const mediumButtons = [...figure.querySelectorAll("[data-medium]")];
   const noMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let strokes = [];
+  let history = []; // earlier versions of strokes, for Undo
   let medium = "ink";
+  let paint = "text"; // the name of a color in css/style.css
   let colors = {};
   let painting = 0; // the bamboo's animation, or 0
 
@@ -23,7 +27,8 @@
   function readColors() {
     const style = getComputedStyle(document.documentElement);
     const read = (name) => toNumbers(style.getPropertyValue(name).trim());
-    colors = { text: read("--text"), paper: read("--background"), accent: read("--accent") };
+    colors = { paper: read("--background"), text: read("--text") };
+    ["red", "rust", "plum", "blue"].forEach((name) => (colors[name] = read(`--${name}`)));
   }
 
   /* ---------- Materials ---------- */
@@ -42,23 +47,23 @@
   }
 
   // Each one makes a small mark. Marks are placed close together along a stroke.
-  // angle is the direction the stroke is moving in.
+  // color is the paint, and angle is the direction the stroke is moving in.
   const MATERIALS = {
     pencil: {
       spacing: 0.6,
-      mark(x, y) {
-        dab(x + grain(x * 9, y * 9) * 0.7, y + grain(y * 7, x * 7) * 0.7, 0.6, css(colors.text, 0.2 + 0.45 * grain(x * 3, y * 3)));
+      mark(x, y, color) {
+        dab(x + grain(x * 9, y * 9) * 0.7, y + grain(y * 7, x * 7) * 0.7, 0.6, css(color, 0.2 + 0.45 * grain(x * 3, y * 3)));
       },
     },
     charcoal: {
       spacing: 1.6,
-      mark(x, y) {
+      mark(x, y, color) {
         const radius = 7;
         for (let dx = -radius; dx <= radius; dx++) {
           for (let dy = -radius; dy <= radius; dy++) {
             const fromCenter = Math.hypot(dx, dy) / radius;
             if (fromCenter > 1 || grain(x + dx, y + dy) < 0.35 + 0.5 * fromCenter) continue;
-            pen.fillStyle = css(colors.text, 0.16);
+            pen.fillStyle = css(color, 0.16);
             pen.fillRect(Math.floor(x + dx), Math.floor(y + dy), 1, 1);
           }
         }
@@ -66,25 +71,25 @@
     },
     oil: {
       spacing: 0.8,
-      mark(x, y, width, angle) {
+      mark(x, y, color, width, angle) {
         // A row of bristles, each carrying slightly different paint
         for (let i = -9; i <= 9; i++) {
           const tone = grain(i + 40, 7);
-          const paint = tone < 0.5 ? mix(colors.accent, colors.text, 0.5 - tone) : mix(colors.accent, colors.paper, (tone - 0.5) * 0.8);
-          dab(x - Math.sin(angle) * i * 0.85, y + Math.cos(angle) * i * 0.85, 0.75, css(paint, 0.7));
+          const shade = tone < 0.5 ? mix(color, colors.text, 0.5 - tone) : mix(color, colors.paper, (tone - 0.5) * 0.8);
+          dab(x - Math.sin(angle) * i * 0.85, y + Math.cos(angle) * i * 0.85, 0.75, css(shade, 0.7));
         }
       },
     },
     acrylic: {
       spacing: 0.8,
-      mark(x, y) {
-        dab(x, y, 6.5, css(mix(colors.accent, colors.paper, 0.45)));
+      mark(x, y, color) {
+        dab(x, y, 6.5, css(mix(color, colors.paper, 0.35)));
       },
     },
     ink: {
       spacing: 0.5,
-      mark(x, y, width, angle, water) {
-        dab(x, y, width / 2, css(mix(colors.text, colors.paper, water)));
+      mark(x, y, color, width, angle, water) {
+        dab(x, y, width / 2, css(mix(color, colors.paper, water)));
       },
     },
   };
@@ -102,7 +107,7 @@
     for (let i = 1; i <= steps; i++) {
       const t = i / steps;
       const [x, y, width] = from.map((value, k) => (1 - t) ** 2 * value + 2 * t * (1 - t) * bend[k] + t ** 2 * to[k]);
-      mark(x, y, width, Math.atan2(y - lastY, x - lastX), stroke.water || 0);
+      mark(x, y, colors[stroke.paint], width, Math.atan2(y - lastY, x - lastX), stroke.water || 0);
       [lastX, lastY] = [x, y];
     }
   }
@@ -145,7 +150,7 @@
   // A stroke through some spots. widthAt gives its width from the start (0) to the end (1).
   function inkStroke(spots, widthAt, water = 0) {
     const points = spots.map(([x, y], i) => [x, y, widthAt(i / (spots.length - 1))]);
-    return { medium: "ink", water, points };
+    return { medium: "ink", paint: "text", water, points };
   }
 
   function makeBamboo() {
@@ -198,6 +203,20 @@
     ];
   }
 
+  // Call this before changing the drawing, so Undo can go back
+  function remember() {
+    history.push([...strokes]);
+    undoButton.disabled = false;
+  }
+
+  function undo() {
+    if (!history.length) return;
+    stopPainting();
+    strokes = history.pop();
+    undoButton.disabled = !history.length;
+    redraw();
+  }
+
   function stopPainting() {
     cancelAnimationFrame(painting);
     painting = 0;
@@ -205,6 +224,7 @@
 
   function paintBamboo() {
     stopPainting();
+    remember();
     strokes = [];
     redraw();
     const bamboo = makeBamboo();
@@ -246,10 +266,11 @@
   canvas.addEventListener("pointerdown", (event) => {
     if (event.button !== 0 || stroke) return;
     stopPainting();
+    remember();
     canvas.setPointerCapture(event.pointerId);
     brush = 7;
     lastTime = event.timeStamp;
-    stroke = { medium, points: [], pointer: event.pointerId };
+    stroke = { medium, paint, points: [], pointer: event.pointerId };
     strokes.push(stroke);
     addPoint(stroke, [...spotOf(event), brush]);
   });
@@ -282,8 +303,24 @@
   }
   mediumButtons.forEach((button) => button.addEventListener("click", () => pickMedium(button.dataset.medium)));
 
+  function pickPaint(name) {
+    paint = name;
+    paintButtons.forEach((button) => button.setAttribute("aria-pressed", button.dataset.paint === name));
+  }
+  const paintNames = { text: "Black", red: "Red", rust: "Rust", plum: "Plum", blue: "Blue" };
+  paintButtons.forEach((button) => {
+    const name = button.dataset.paint;
+    button.style.setProperty("--paint", `var(--${name})`);
+    button.title = say(`paint-${name}`, paintNames[name]);
+    button.setAttribute("aria-label", button.title);
+    button.addEventListener("click", () => pickPaint(name));
+  });
+
+  undoButton.addEventListener("click", undo);
   figure.querySelector(".clear").addEventListener("click", () => {
+    if (!strokes.length) return;
     stopPainting();
+    remember();
     strokes = [];
     redraw();
   });
@@ -292,6 +329,8 @@
   /* ---------- Start ---------- */
 
   pickMedium(medium);
+  pickPaint(paint);
+  undoButton.disabled = true;
   strokes = makeBamboo();
   redraw();
 

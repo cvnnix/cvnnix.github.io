@@ -58,7 +58,7 @@ const TRANSLATIONS = {
     "english": "英语",
     "chinese": "中文",
     "french": "法语",
-    "languages-memo": "悄悄告诉你：整个网站都可以在这三种语言之间切换，纯属好玩！试试页面顶部的菜单吧。",
+    "languages-memo": "悄悄告诉你：整个网站都可以在这三种语言之间切换。试试页面顶部的菜单吧。",
 
     // Topics
     "topics": "按主题浏览",
@@ -102,7 +102,7 @@ const TRANSLATIONS = {
     "hku-title": "股票价格预测与交易信号",
     "hku-where": "香港大学，导师 Charles Kang 博士<br>2023 年",
     "hku": "我用 Python 和 R 建立了研究流程，处理了超过 5 亿个股票市场数据点，随后开发了基于树的模型来预测价格走势并提取交易信号。",
-    "hku-hint": "黑色代表上涨，红色代表下跌。",
+    "hku-hint": "蓝色代表上涨，红色代表下跌。",
     "hku-button": "换个市场",
 
     // Work
@@ -167,7 +167,13 @@ const TRANSLATIONS = {
     "charcoal": "炭笔",
     "oil": "油画",
     "acrylic": "丙烯",
-    "art-hint": "选一种媒介，随便画点什么吧。",
+    "art-hint": "选一种媒介和颜色，随便画点什么吧。",
+    "art-undo": "撤销",
+    "paint-text": "黑色",
+    "paint-red": "红色",
+    "paint-rust": "赭色",
+    "paint-plum": "紫色",
+    "paint-blue": "蓝色",
     "art-bamboo": "画竹子",
     "art-clear": "清空",
     "gym": "健身",
@@ -200,7 +206,7 @@ const TRANSLATIONS = {
     "book-chicot": "蒙梭罗夫人",
     "book-chicot-about": "1846 年。机智的弄臣希科守护着国王亨利三世。",
 
-    // Headlines in the stock figure. Words between *stars* are shown in red.
+    // Headlines in the stock figure. Words between *stars* are shown in color.
     "headline-1": "需求*强劲*，营收*超出*预期",
     "headline-2": "成本下降，利润率*改善*",
     "headline-3": "季度业绩*创新高*，公司*上调*指引",
@@ -267,7 +273,7 @@ const TRANSLATIONS = {
     "english": "Anglais",
     "chinese": "Chinois",
     "french": "Français",
-    "languages-memo": "Psst ! Tout le site existe dans ces trois langues, juste pour le plaisir. Essayez le menu en haut de la page.",
+    "languages-memo": "Psst ! Tout le site existe dans ces trois langues. Essayez le menu en haut de la page.",
 
     // Topics
     "topics": "Parcourir par thème",
@@ -311,7 +317,7 @@ const TRANSLATIONS = {
     "hku-title": "Prévision du cours des actions et signaux de trading",
     "hku-where": "Université de Hong Kong, sous la direction de Charles Kang<br>2023",
     "hku": "J’ai construit en Python et en R des chaînes de traitement pour plus de 500 millions de données boursières. J’ai ensuite développé des modèles à base d’arbres pour prévoir les mouvements de prix et en extraire des signaux de trading.",
-    "hku-hint": "Noir : le cours monte. Rouge : il baisse.",
+    "hku-hint": "Bleu : le cours monte. Rouge : il baisse.",
     "hku-button": "Nouveau marché",
 
     // Work
@@ -376,7 +382,13 @@ const TRANSLATIONS = {
     "charcoal": "Fusain",
     "oil": "Huile",
     "acrylic": "Acrylique",
-    "art-hint": "Choisissez une technique et dessinez.",
+    "art-hint": "Choisissez une technique et une couleur, puis dessinez.",
+    "art-undo": "Annuler",
+    "paint-text": "Noir",
+    "paint-red": "Rouge",
+    "paint-rust": "Rouille",
+    "paint-plum": "Prune",
+    "paint-blue": "Bleu",
     "art-bamboo": "Peindre un bambou",
     "art-clear": "Effacer",
     "gym": "Sport",
@@ -409,7 +421,7 @@ const TRANSLATIONS = {
     "book-chicot": "La Dame de Monsoreau",
     "book-chicot-about": "1846. Chicot, bouffon à l’esprit vif, veille sur le roi Henri III.",
 
-    // Headlines in the stock figure. Words between *stars* are shown in red.
+    // Headlines in the stock figure. Words between *stars* are shown in color.
     "headline-1": "Ventes en *hausse*, demande *solide*",
     "headline-2": "Les marges *progressent*",
     "headline-3": "Trimestre *record*, objectifs *relevés*",

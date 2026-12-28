@@ -7,7 +7,7 @@
 (() => {
   /* ---------- Things you might want to change ---------- */
 
-  // Words between *stars* are shown in red. mood: 1 is good news, -1 is bad news.
+  // Words between *stars* are shown in color. mood: 1 is good news (blue), -1 is bad news (red).
   const HEADLINES = [
     { text: say("headline-1", "Revenue *beats* on *strong* demand"), mood: 1 },
     { text: say("headline-2", "Margins *improve* as costs ease"), mood: 1 },
@@ -37,11 +37,11 @@
     return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
   }
 
-  // Shapes. A point is [x, y]. className "red" uses the accent color.
+  // Shapes. A point is [x, y]. className "accent" is the section's color. "red" and "blue" never change.
   const path = (points) => "M" + points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
   const line = (points, width, className = "", opacity = 1) =>
     `<path class="line ${className}" pathLength="1" d="${path(points)}" stroke-width="${width}" opacity="${opacity}"/>`;
-  const dot = ([x, y]) => `<circle class="shape fill red" cx="${x}" cy="${y}" r="2.5"/>`;
+  const dot = ([x, y]) => `<circle class="shape fill accent" cx="${x}" cy="${y}" r="2.5"/>`;
   const label = (x, y, text, className) => `<text class="shape ${className}" x="${x}" y="${y}">${text}</text>`;
   const axis = `<path class="soft" d="M${LEFT} ${FLOOR}H${RIGHT}" stroke-width=".75"/>`;
 
@@ -81,7 +81,7 @@
         const mood = chosen.reduce((sum, headline) => sum + headline.mood, 0);
 
         const words = chosen.map((headline, i) =>
-          label(LEFT, 26 + i * 21, headline.text.replace(/\*([^*]+)\*/g, '<tspan class="red">$1</tspan>'), "headline")
+          label(LEFT, 26 + i * 21, headline.text.replace(/\*([^*]+)\*/g, `<tspan class="${headline.mood > 0 ? "blue" : "red"}">$1</tspan>`), "headline")
         );
 
         let wobble = 0;
@@ -116,11 +116,11 @@
           );
         const nodes = layers.flatMap((layer, i) =>
           layer.map((node) => {
-            const className = node === route[i] ? "node red" : "node";
+            const className = node === route[i] ? "node accent" : "node";
             return `<circle class="${className}" cx="${node[0]}" cy="${node[1]}" r="3"/>`;
           })
         );
-        draw(svg, [...connections, line(route, 1.4, "red"), ...nodes]);
+        draw(svg, [...connections, line(route, 1.4, "accent"), ...nodes]);
       }
 
       onPointer(svg, (spot) => {
@@ -183,7 +183,7 @@
           svg,
           [
             ...stores.map((store) => line([nearestWarehouse(store), store], 0.9, "route")),
-            ...warehouses.map(([x, y]) => `<rect class="shape fill red" x="${x - 4.5}" y="${y - 4.5}" width="9" height="9"/>`),
+            ...warehouses.map(([x, y]) => `<rect class="shape fill accent" x="${x - 4.5}" y="${y - 4.5}" width="9" height="9"/>`),
             // The larger invisible circle makes a store easier to grab
             ...stores.map(
               ([x, y], i) => `<g class="store" data-number="${i}">
@@ -205,7 +205,7 @@
         const gaps = [...svg.querySelectorAll(".gap")];
         const filled = gaps.filter((gap) => distance([Number(gap.dataset.x), Number(gap.dataset.y)], spot) < 9);
         if (!filled.length) return;
-        filled.forEach((gap) => gap.setAttribute("class", "fill red"));
+        filled.forEach((gap) => gap.setAttribute("class", "fill accent"));
         const left = gaps.length - filled.length;
         if (left === 0) hint.textContent = say("no-gaps", "No gaps left. Nice work!");
         else if (left === 1) hint.textContent = say("gap", "{count} gap left.", { count: left });
@@ -229,7 +229,7 @@
       };
     },
 
-    // Daily stock prices. Black days rise, red days fall.
+    // Daily stock prices. Blue days rise, red days fall.
     market(svg) {
       return () => {
         const trend = random(-1.6, 1.6);
@@ -239,7 +239,7 @@
           const x = 18 + i * 6.6;
           const top = Math.min(open, close);
           const height = Math.max(1, Math.abs(close - open));
-          const color = close > open ? "red" : ""; // larger y is lower on the page
+          const color = close > open ? "red" : "blue"; // larger y is lower on the page
           open = close;
           return `<path class="shape ${color}" d="M${x} ${top - random(1, 7)}V${top + height + random(1, 7)}" stroke-width=".8"/>
             <rect class="shape fill ${color}" x="${x - 1.7}" y="${top}" width="3.4" height="${height}"/>`;
@@ -285,7 +285,7 @@
           band(22),
           `<path class="soft" d="M${nowX} 14V${FLOOR}" stroke-width=".75" stroke-dasharray="2 3"/>`,
           line(past, 1.2),
-          `<path class="red" d="${path(future)}" stroke-width="1.4"/>`,
+          `<path class="accent" d="${path(future)}" stroke-width="1.4"/>`,
           dot(future.at(-1)),
           label(nowX - 7, 24, say("past", "past"), "soft align-end"),
           label(nowX + 7, 24, say("future", "forecast"), "soft"),
@@ -321,12 +321,12 @@
         const lift = 15 * clamp((80 - gap) / 25, 0, 1); // keeps the two names apart
         draw(svg, [
           `<path class="shade" d="${path(curve(centerA))}Z"/>`,
-          `<path class="shade red" d="${path(curve(centerB))}Z"/>`,
+          `<path class="shade accent" d="${path(curve(centerB))}Z"/>`,
           axis,
           line(curve(centerA), 1.2),
-          line(curve(centerB), 1.2, "red"),
+          line(curve(centerB), 1.2, "accent"),
           label(centerA, 44, say("group-a", "group A"), "align-middle"),
-          label(centerB, 44 - lift, say("group-b", "group B"), "align-middle red"),
+          label(centerB, 44 - lift, say("group-b", "group B"), "align-middle accent"),
         ]);
         const count = overlap(gap);
         hint.textContent = say("bias-hint", "Move the slider to compare two groups. They overlap by {count}%.", { count });
@@ -407,10 +407,10 @@
           return `<path class="line" pathLength="1" d="M${start}C${bend} ${start[1]} ${bend} ${y} ${x - 3} ${y}" stroke-width=".5" opacity=".45"/>`;
         });
         const grid = cells.map(([x, y]) => {
-          const className = reached.some((cell) => cell[0] === x && cell[1] === y) ? "shape node red" : "node soft";
+          const className = reached.some((cell) => cell[0] === x && cell[1] === y) ? "shape node accent" : "node soft";
           return `<circle class="${className}" cx="${x}" cy="${y}" r="2.3" stroke-width=".8"/>`;
         });
-        draw(svg, [...curves, ...grid, `<circle class="fill red" cx="${start[0]}" cy="${start[1]}" r="4.5"/>`], true);
+        draw(svg, [...curves, ...grid, `<circle class="fill accent" cx="${start[0]}" cy="${start[1]}" r="4.5"/>`], true);
       };
     },
 

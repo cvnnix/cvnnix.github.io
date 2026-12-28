@@ -24,11 +24,25 @@ document.querySelectorAll("[data-text]").forEach((element) => {
   element.innerHTML = say(element.dataset.text, element.innerHTML);
 });
 
-// The menu at the top of the page. Switching keeps the visitor in the same section.
-const languageMenu = document.querySelector(".language-menu select");
-languageMenu.value = LANGUAGE;
-document.querySelector(".language-name").textContent = languageMenu.selectedOptions[0].textContent;
-languageMenu.addEventListener("change", () => {
-  const section = document.querySelector(".tabs .here")?.hash ?? "";
-  location.href = `?lang=${languageMenu.value}${scrollY > 100 ? section : ""}`;
+// The menu at the top of the page
+const languageMenu = document.querySelector(".language-menu");
+languageMenu.querySelectorAll("a").forEach((link) => {
+  if (link.dataset.language === LANGUAGE) {
+    link.setAttribute("aria-current", "true");
+    document.querySelector(".language-name").textContent = link.textContent;
+  }
+  // Switching keeps the visitor in the same section
+  link.addEventListener("click", () => {
+    link.hash = scrollY > 100 ? document.querySelector(".tabs .here")?.hash ?? "" : "";
+  });
+});
+
+// Closes with a click anywhere else, or with Escape
+document.addEventListener("click", (event) => {
+  if (!languageMenu.contains(event.target)) languageMenu.open = false;
+});
+languageMenu.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  languageMenu.open = false;
+  languageMenu.querySelector("summary").focus({ preventScroll: true });
 });
