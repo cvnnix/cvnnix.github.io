@@ -50,8 +50,17 @@
 
 <!-- ==================== SIDEBAR ==================== -->
 <header class="sidebar">
-  <div class="name">
-    <h1>Connie Kang</h1>
+  <div class="profile">
+    <!-- Photo: upload a file named photo.jpg next to this page and it replaces the outline.
+         A square photo works best. -->
+    <div class="photo">
+      <svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg>
+      <img src="photo.jpg" alt="Connie Kang" onerror="this.remove()">
+    </div>
+    <div>
+      <h1>Connie Kang</h1>
+      <p>Graduate Student<br>Vanderbilt University</p>
+    </div>
   </div>
 
   <!-- Timeline: dates are year-month. Lines are drawn from them automatically.
@@ -81,10 +90,14 @@
     </div>
   </nav>
 
-  <div class="links">
-    <a href="mailto:connie.l.kang@vanderbilt.edu">Email</a>
-    <a href="https://www.linkedin.com/in/connie-kang-n1">LinkedIn</a>
-    <a href="https://github.com/cvnnix">GitHub</a>
+  <div class="contact">
+    <h2>Contact</h2>
+    <p class="location"><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"/></svg> Nashville, Tennessee</p>
+    <ul>
+      <li><a href="mailto:connie.l.kang@vanderbilt.edu"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> Email</a></li>
+      <li><a href="https://www.linkedin.com/in/connie-kang-n1"><svg class="icon" aria-hidden="true"><use href="#icon-brand-linkedin"/></svg> LinkedIn</a></li>
+      <li><a href="https://github.com/cvnnix"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> GitHub</a></li>
+    </ul>
   </div>
 </header>
 
@@ -95,14 +108,19 @@
     <a href="#about">About</a>
     <a href="#research">Research</a>
     <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
     <a href="#misc">Misc</a>
     <a href="Connie-Kang-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-    <button type="button" class="mode">Dark</button>
+    <button type="button" class="mode">
+      <svg class="icon sun" aria-hidden="true"><use href="#icon-sun"/></svg>
+      <svg class="icon moon" aria-hidden="true"><use href="#icon-moon"/></svg>
+    </button>
   </nav>
 
   <!-- ==================== ABOUT ==================== -->
-  <section id="about" class="about">
-    <div>
+  <section id="about" class="part">
+    <h2>About</h2>
+    <div class="intro">
       <p>
         Hi, I’m Connie! I’m a master’s student in data science at
         <a href="https://www.vanderbilt.edu/">Vanderbilt University</a>.
@@ -120,43 +138,66 @@
       </p>
       <p>Outside of school, I love <a href="#misc">reading, music and the gym</a>.</p>
     </div>
-
-    <!-- Photo: upload a file named photo.jpg next to this page and it shows up here -->
-    <img src="photo.jpg" alt="Connie Kang" onerror="this.remove()">
   </section>
 
-  <section id="background">
+  <section id="background" class="part">
     <h2>Background</h2>
-    <dl class="facts">
+    <!-- The word after "icon-" picks the icon. The full list is at the bottom of this file. -->
+    <div class="facts">
       <div>
-        <dt>Education</dt>
-        <dd>
-          M.S. in Data Science, Vanderbilt University, expected May 2027<br>
-          B.A. in Economics and in Medicine, Health, and Society, Vanderbilt University, 2025.
-          Minors in Data Science and Business
-        </dd>
+        <h3>Education</h3>
+        <ul>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#icon-school"/></svg>
+            <div>M.S. in Data Science, expected 2027<span>Vanderbilt University</span></div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#icon-school"/></svg>
+            <div>B.A. in Economics and in Medicine, Health, and Society, 2025<span>Vanderbilt University. Minors in Data Science and Business</span></div>
+          </li>
+        </ul>
       </div>
       <div>
-        <dt>Teaching</dt>
-        <dd>
-          Head TA, DS 3100: Fundamentals of Data Science<br>
-          TA, DS 2100: Statistics for Data Science
-        </dd>
+        <h3>Teaching</h3>
+        <ul>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#icon-presentation"/></svg>
+            <div>Head TA, Fundamentals of Data Science<span>DS 3100, Vanderbilt University</span></div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#icon-presentation"/></svg>
+            <div>TA, Statistics for Data Science<span>DS 2100, Vanderbilt University</span></div>
+          </li>
+        </ul>
       </div>
       <div>
-        <dt>Tools</dt>
-        <dd>Python, R, SQL, Julia, C/C++, Stata, Matlab, Snowflake, Tableau, Power BI</dd>
+        <h3>Tools</h3>
+        <ul>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#icon-code"/></svg>
+            <div>Python, R, SQL, Julia, C/C++, Stata, Matlab<span>Programming and statistics</span></div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#icon-chart-bar"/></svg>
+            <div>Snowflake, Tableau, Power BI<span>Data and dashboards</span></div>
+          </li>
+        </ul>
       </div>
       <div>
-        <dt>Languages</dt>
-        <dd>English, Chinese, French</dd>
+        <h3>Languages</h3>
+        <ul>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#icon-language"/></svg>
+            <div>English, Chinese, French</div>
+          </li>
+        </ul>
       </div>
-    </dl>
+    </div>
   </section>
 
   <!-- ==================== TOPIC PICKER ====================
        Each button shows the projects that list its data-topic in their data-topics. -->
-  <section class="topics">
+  <section class="part">
     <h2>Browse by topic</h2>
     <div class="topic-list">
       <button type="button" data-topic="machine-learning">Machine learning</button>
@@ -327,26 +368,59 @@
     </article>
   </section>
 
+  <!-- ==================== PROJECTS ==================== -->
+  <section id="projects" class="part">
+    <h2>Projects</h2>
+
+    <article id="one-shot-opd" class="project" data-topics="machine-learning">
+      <figure data-figure="one-example">
+        <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
+        <figcaption>
+          <span class="hint">In the paper, one example led to 143 of 200 kinds of situations.</span>
+          <button type="button">Run again</button>
+        </figcaption>
+      </figure>
+      <div class="text">
+        <h3>Training a language model on one example</h3>
+        <p class="where">With Steven (I-Min) Chen, DS 6340: Generative AI Models<br>Fall 2026</p>
+        <p>
+          We presented a 2026 paper on one-shot on-policy distillation, where a small language model keeps improving
+          from a single training question. I built an interactive demo that simulates the training in the browser,
+          and wrote the core training step in PyTorch.
+        </p>
+        <ul class="project-links">
+          <li><a href="https://github.com/cvnnix/genai-one-shot-on-policy-distillation"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> Code</a></li>
+          <li><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/"><svg class="icon" aria-hidden="true"><use href="#icon-world"/></svg> Live demo</a></li>
+          <li><a href="https://youtu.be/o7Y2F0s0xmc"><svg class="icon" aria-hidden="true"><use href="#icon-player-play"/></svg> Video</a></li>
+          <li><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html"><svg class="icon" aria-hidden="true"><use href="#icon-presentation"/></svg> Slides</a></li>
+          <li><a href="https://arxiv.org/abs/2609.04172"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"/></svg> Paper</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <p class="more"><a href="https://github.com/cvnnix?tab=repositories"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> See all my code on GitHub</a></p>
+  </section>
+
   <!-- ==================== MISC ==================== -->
   <section id="misc" class="part">
     <h2>Misc</h2>
 
-    <article>
+    <div class="hobby">
+      <h3>Reading</h3>
+      <p>I love to read, and I absolutely love Alexandre Dumas, especially <em>The Three Musketeers</em>.</p>
       <figure id="books">
-        <svg viewBox="12 0 296 190" role="group" aria-label="Bookshelf"></svg>
+        <svg role="group" aria-label="Bookshelf"></svg>
         <figcaption>
           <span class="hint" role="status">Pull out a book.</span>
           <button type="button">Surprise me</button>
         </figcaption>
       </figure>
-      <div class="text">
-        <h3>Reading</h3>
-        <p>I love to read, and I absolutely love Alexandre Dumas, especially <em>The Three Musketeers</em>.</p>
-      </div>
-    </article>
+    </div>
 
-    <article>
-      <div>
+    <div class="hobby">
+      <h3>Music</h3>
+      <p>I play piano and violin. I listen to a lot of R&amp;B, and honestly any type of music.</p>
+      <div class="side-by-side">
         <figure id="piano">
           <svg viewBox="12 0 296 106" role="group" aria-label="Piano"></svg>
           <figcaption>
@@ -362,28 +436,43 @@
           </figcaption>
         </figure>
       </div>
-      <div class="text">
-        <h3>Music</h3>
-        <p>I play piano and violin. I listen to a lot of R&amp;B, and honestly any type of music.</p>
-      </div>
-    </article>
+    </div>
 
-    <article>
-      <figure id="barbell">
-        <svg viewBox="12 36 296 140" role="group" aria-label="Barbell"></svg>
+    <div class="hobby">
+      <h3>Gym</h3>
+      <p>I also enjoy going to the gym.</p>
+      <figure id="squat">
+        <svg role="group" aria-label="A squat, drawn one moment at a time"></svg>
         <figcaption>
-          <span class="hint" role="status">Tap the bar to add plates.</span>
-          <button type="button">Add plates</button>
+          <span class="hint" role="status">One squat, moment by moment. The red line is the path of the bar.</span>
+          <button type="button">Do a rep</button>
         </figcaption>
       </figure>
-      <div class="text">
-        <h3>Gym</h3>
-        <p>I also enjoy going to the gym.</p>
-      </div>
-    </article>
+    </div>
   </section>
 
 </main>
+
+<!-- ==================== ICONS ====================
+     To use one: <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>
+     More icons (free, MIT license): https://tabler.io/icons -->
+<svg style="display: none">
+  <symbol id="icon-user" viewBox="0 0 24 24"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></symbol>
+  <symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0" /></symbol>
+  <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /><path d="M3 7l9 6l9 -6" /></symbol>
+  <symbol id="icon-brand-linkedin" viewBox="0 0 24 24"><path d="M8 11v5" /><path d="M8 8v.01" /><path d="M12 16v-5" /><path d="M16 16v-3a2 2 0 1 0 -4 0" /><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /></symbol>
+  <symbol id="icon-brand-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></symbol>
+  <symbol id="icon-sun" viewBox="0 0 24 24"><path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" /></symbol>
+  <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></symbol>
+  <symbol id="icon-school" viewBox="0 0 24 24"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" /><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></symbol>
+  <symbol id="icon-presentation" viewBox="0 0 24 24"><path d="M3 4l18 0" /><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10" /><path d="M12 16l0 4" /><path d="M9 20l6 0" /><path d="M8 12l3 -3l2 2l3 -3" /></symbol>
+  <symbol id="icon-code" viewBox="0 0 24 24"><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></symbol>
+  <symbol id="icon-chart-bar" viewBox="0 0 24 24"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6" /><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10" /><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14" /><path d="M4 20h14" /></symbol>
+  <symbol id="icon-language" viewBox="0 0 24 24"><path d="M9 6.371c0 4.418 -2.239 6.629 -5 6.629" /><path d="M4 6.371h7" /><path d="M5 9c0 2.144 2.252 3.908 6 4" /><path d="M12 20l4 -9l4 9" /><path d="M19.1 18h-6.2" /><path d="M6.694 3l.793 .582" /></symbol>
+  <symbol id="icon-world" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" /></symbol>
+  <symbol id="icon-player-play" viewBox="0 0 24 24"><path d="M7 4v16l13 -8l-13 -8" /></symbol>
+  <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></symbol>
+</svg>
 
 <script src="js/main.js"></script>
 <script src="js/figures.js"></script>

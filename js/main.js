@@ -78,7 +78,7 @@
     const visible = stops.filter((stop) => !stop.hidden);
     const current = atBottom ? visible.at(-1) : visible.filter(isAbove).at(-1) || visible[0];
 
-    const sections = tabs.map((tab) => one(tab.hash));
+    const sections = tabs.map((tab) => one(tab.hash)).filter((section) => !section.hidden);
     const section = atBottom ? sections.at(-1) : sections.filter(isAbove).at(-1) || sections[0];
     tabs.forEach((tab) => tab.classList.toggle("here", tab.hash === "#" + section.id));
 
@@ -96,6 +96,13 @@
     requestAnimationFrame(highlight);
   }
 
+  // A tab for a section that the topic has hidden shows everything again
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      if (one(tab.hash).hidden) pickTopic(null);
+    });
+  });
+
   /* ---------- Topic picker ---------- */
 
   const topicButtons = all("[data-topic]");
@@ -109,6 +116,11 @@
 
     topicButtons.forEach((other) => other.setAttribute("aria-pressed", other === button));
     projects.forEach((project) => (project.hidden = Boolean(pickedIds) && !pickedIds.includes(project.id)));
+    // Hide a section when none of its projects match
+    all(".part").forEach((section) => {
+      const inside = all(".project", section);
+      if (inside.length) section.hidden = inside.every((project) => project.hidden);
+    });
     topicStatus.textContent = pickedIds
       ? `Showing ${pickedIds.length} of ${projects.length} projects.`
       : defaultStatus;
@@ -142,8 +154,9 @@
 
   function setMode(dark) {
     page.classList.toggle("dark", dark);
-    modeButton.textContent = dark ? "Light" : "Dark";
-    modeButton.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    const label = dark ? "Switch to light mode" : "Switch to dark mode";
+    modeButton.setAttribute("aria-label", label);
+    modeButton.title = label;
   }
 
   modeButton.addEventListener("click", () => {

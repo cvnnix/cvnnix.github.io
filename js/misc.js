@@ -1,15 +1,20 @@
-/* The Misc section: bookshelf, piano, violin and barbell. */
+/* The Misc section: bookshelf, piano, violin and squat. */
 (() => {
   /* ---------- Things you might want to change ---------- */
 
-  // The first book starts pulled off the shelf. Sizes are in the drawing's units.
+  // The first book starts pulled off the shelf. The shelf shows as many books as fit
+  // on the screen, so put favorites first. Sizes are in pixels.
   const BOOKS = [
-    { title: "The Three Musketeers", about: "1844. Young d’Artagnan rides to Paris and befriends three swordsmen.", width: 30, height: 142 },
-    { title: "Twenty Years After", about: "1845. The musketeers reunite, older and on opposite sides.", width: 27, height: 130 },
-    { title: "The Vicomte de Bragelonne", about: "1847. The last musketeer story, with the man in the iron mask.", width: 34, height: 160 },
-    { title: "The Count of Monte Cristo", about: "1844. A sailor is wrongly jailed, escapes, and plans his revenge.", width: 42, height: 154 },
-    { title: "La Reine Margot", about: "1845. A royal wedding turns deadly in 16th-century France.", width: 25, height: 122 },
-    { title: "The Black Tulip", about: "1850. A prisoner tries to grow a perfect black flower.", width: 21, height: 112 },
+    { title: "The Three Musketeers", about: "1844. Young d’Artagnan rides to Paris and befriends three swordsmen.", width: 44, height: 176 },
+    { title: "Twenty Years After", about: "1845. The musketeers reunite, older and on opposite sides.", width: 38, height: 160 },
+    { title: "The Vicomte de Bragelonne", about: "1847. The last musketeer story, with the man in the iron mask.", width: 50, height: 204 },
+    { title: "The Count of Monte Cristo", about: "1844. A sailor is wrongly jailed, escapes, and plans his revenge.", width: 58, height: 196 },
+    { title: "La Reine Margot", about: "1845. A royal wedding turns deadly in 16th-century France.", width: 36, height: 154 },
+    { title: "The Black Tulip", about: "1850. A prisoner tries to grow a perfect black flower.", width: 32, height: 142 },
+    { title: "The Corsican Brothers", about: "1844. Twin brothers feel each other’s pain, even far apart.", width: 34, height: 172 },
+    { title: "The Queen’s Necklace", about: "1849. A scandal over a diamond necklace hurts Marie Antoinette.", width: 46, height: 180 },
+    { title: "The Knight of Maison-Rouge", about: "1845. A plot to rescue Marie Antoinette from prison.", width: 42, height: 208 },
+    { title: "Chicot the Jester", about: "1846. A quick-witted jester looks out for King Henri III.", width: 38, height: 158 },
   ];
 
   // Tunes are lists of [note, beats]. Notes count up from middle C, which is 0.
@@ -27,7 +32,7 @@
     ],
   };
 
-  const MAX_PLATES = 5; // on each side of the bar
+  const REPS_PER_SET = 5;
 
   /* ---------- Helpers ---------- */
 
@@ -40,52 +45,74 @@
     };
   }
 
-  const floor = '<path class="soft" d="M14 172H306" stroke-width=".75"/>';
+  // Makes one unit in the drawing equal one pixel, so text and lines stay the same size
+  // on every screen. Returns the width.
+  function fitToScreen(svg, height) {
+    const width = Math.round(svg.parentElement.clientWidth);
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    return width;
+  }
+
+  const floor = (width, y) => `<path class="soft" d="M0 ${y}H${width}" stroke-width=".75"/>`;
 
   /* ---------- Bookshelf ---------- */
 
   const shelf = getFigure("books");
+  const shelfHeight = 232;
+  let pulledOut = BOOKS[0];
 
-  function drawBooks() {
-    let x = 68;
-    const books = BOOKS.map(({ title, width, height }) => {
-      const top = 171.5 - height;
-      const bands = [top + 7, top + 10, top + height - 8].map((y) => `M${x} ${y}h${width}`).join("");
-      const book = `<g class="book" role="button" tabindex="0" aria-label="${title}">
+  function drawShelf() {
+    const width = fitToScreen(shelf.svg, shelfHeight);
+    const gap = 7;
+
+    // Take books until the shelf is full, then center them
+    const books = [];
+    let used = 0;
+    for (const book of BOOKS) {
+      if (used + book.width > width - 16) break;
+      books.push(book);
+      used += book.width + gap;
+    }
+
+    let x = (width - used + gap) / 2;
+    const drawings = books.map((book) => {
+      const top = shelfHeight - 1.5 - book.height;
+      const bands = [top + 10, top + 14, top + book.height - 12].map((y) => `M${x} ${y}h${book.width}`).join("");
+      const drawing = `<g class="book ${book === pulledOut ? "out" : ""}" role="button" tabindex="0" aria-label="${book.title}">
         <g>
-          <rect class="paper" x="${x}" y="${top}" width="${width}" height="${height}"/>
+          <rect class="paper" x="${x}" y="${top}" width="${book.width}" height="${book.height}"/>
           <path d="${bands}" stroke-width=".7"/>
-          <text transform="translate(${x + width / 2 + 3.6} ${top + height - 13}) rotate(-90)">${title}</text>
+          <text transform="translate(${x + book.width / 2 + 4.5} ${top + book.height - 19}) rotate(-90)">${book.title}</text>
         </g>
       </g>`;
-      x += width + 1.5;
-      return book;
+      x += book.width + gap;
+      return drawing;
     });
-    shelf.svg.innerHTML = floor + books.join("");
-  }
+    shelf.svg.innerHTML = floor(width, shelfHeight - 1) + drawings.join("");
 
-  drawBooks();
-  const books = [...shelf.svg.querySelectorAll(".book")];
+    shelf.svg.querySelectorAll(".book").forEach((element, i) => {
+      element.addEventListener("click", () => pullOut(books[i]));
+      element.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        pullOut(books[i]);
+      });
+    });
+  }
 
   function pullOut(book) {
-    books.forEach((other) => other.classList.toggle("out", other === book));
-    const { title, about } = BOOKS[books.indexOf(book)];
-    shelf.hint.textContent = `${title}, ${about}`;
+    pulledOut = book;
+    shelf.svg.querySelectorAll(".book").forEach((element) => {
+      element.classList.toggle("out", element.getAttribute("aria-label") === book.title);
+    });
+    shelf.hint.textContent = `${book.title}, ${book.about}`;
   }
 
-  books.forEach((book) => {
-    book.addEventListener("click", () => pullOut(book));
-    book.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" && event.key !== " ") return;
-      event.preventDefault();
-      pullOut(book);
-    });
-  });
   shelf.button.addEventListener("click", () => {
-    const others = books.filter((book) => !book.classList.contains("out"));
-    pullOut(others[Math.floor(Math.random() * others.length)]);
+    const onShelf = [...shelf.svg.querySelectorAll(".book:not(.out)")].map((element) => element.getAttribute("aria-label"));
+    const title = onShelf[Math.floor(Math.random() * onShelf.length)];
+    pullOut(BOOKS.find((book) => book.title === title));
   });
-  pullOut(books[0]);
 
   /* ---------- Sound ---------- */
 
@@ -301,43 +328,120 @@
     });
   });
 
-  /* ---------- Barbell ---------- */
+  /* ---------- Squat ---------- */
+  /* A person lowering and standing back up, drawn as a row of still moments.
+     "Do a rep" moves a darker figure through them. */
 
-  const barbell = getFigure("barbell");
-  let plates = 1; // on each side
+  const squat = getFigure("squat");
+  const squatHeight = 200;
+  const ground = squatHeight - 1;
+  const noMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let squatWidth = 0;
+  let reps = 0;
+  let moving = false;
 
-  function drawBarbell() {
-    const bend = plates * 2.2;
-    const barHeight = (x) => 78 + bend * ((x - 160) / 140) ** 2;
+  // How low the squat is: 0 at the start and end, 1 at the bottom
+  const depthAt = (progress) => Math.sin(Math.PI * progress) ** 1.5;
+  const placeAt = (progress) => 42 + progress * (squatWidth - 84);
 
-    const bar = `<path d="M18 ${barHeight(18)}Q160 ${156 - barHeight(18)} 302 ${barHeight(302)}" stroke-width="1.6"/>`;
-    const rack = `<path d="
-      M112 ${barHeight(112) + 1}V172M98 172H126M108 ${barHeight(108) - 5}V${barHeight(108) + 3}H116
-      M208 ${barHeight(208) + 1}V172M194 172H222M212 ${barHeight(212) - 5}V${barHeight(212) + 3}H204"/>`;
+  // Where each joint is, for a person standing at x
+  function getPose(x, depth) {
+    const shin = 42;
+    const thigh = 42;
+    const back = 50;
+    const ankle = [x, ground - 5];
+    const hip = [x - 3 - 29 * depth, ankle[1] - 82 + 45 * depth];
 
-    let weights = "";
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < plates; i++) {
-        const x = 160 + side * (72 + i * 8);
-        const className = i === plates - 1 ? "paper red" : "paper";
-        weights += `<rect class="${className}" x="${x - 2.5}" y="${barHeight(x) - 36}" width="5" height="72" rx="1.5"/>`;
-      }
-    }
+    // The knee is where the shin and thigh meet, in front of the body
+    const dx = hip[0] - ankle[0];
+    const dy = hip[1] - ankle[1];
+    const reach = Math.hypot(dx, dy);
+    const along = (shin ** 2 - thigh ** 2 + reach ** 2) / (2 * reach);
+    const forward = Math.sqrt(Math.max(0, shin ** 2 - along ** 2));
+    const knee = [
+      ankle[0] + (dx * along - dy * forward) / reach,
+      ankle[1] + (dy * along + dx * forward) / reach,
+    ];
 
-    barbell.svg.innerHTML = bar + floor + rack + weights;
-
-    const pounds = 45 + plates * 90; // the bar, plus a 45 lb plate on each side
-    const comment =
-      plates === MAX_PLATES ? "That’s enough for today!" : plates > 2 ? "Getting heavy." : "Tap the bar to add plates.";
-    barbell.hint.textContent = `${pounds} lb. ${comment}`;
+    // The shoulders stay above the feet, which keeps the bar balanced
+    const shoulder = [x + 3, 0];
+    shoulder[1] = hip[1] - Math.sqrt(back ** 2 - (shoulder[0] - hip[0]) ** 2);
+    const lean = [(shoulder[0] - hip[0]) / back, (shoulder[1] - hip[1]) / back];
+    const head = [shoulder[0] + lean[0] * 15 + 3, shoulder[1] + lean[1] * 15 - 4];
+    const bar = [shoulder[0] - 6, shoulder[1] + 2];
+    const elbow = [shoulder[0] + 3 - 8 * depth, shoulder[1] + 23];
+    return { ankle, knee, hip, shoulder, head, bar, elbow };
   }
 
-  function addPlates() {
-    plates = plates < MAX_PLATES ? plates + 1 : 1;
-    drawBarbell();
+  function drawPerson(x, depth, className) {
+    const { ankle, knee, hip, shoulder, head, bar, elbow } = getPose(x, depth);
+    return `<g class="${className}">
+      <path d="M${ankle[0] - 7} ${ground - 1}H${ankle[0] + 14}M${ankle}L${knee}L${hip}L${shoulder}L${head}"/>
+      <path d="M${shoulder}L${elbow}L${bar}"/>
+      <circle cx="${head[0]}" cy="${head[1]}" r="8.5" class="paper"/>
+      <circle cx="${bar[0]}" cy="${bar[1]}" r="12" class="plate"/>
+      <circle cx="${bar[0]}" cy="${bar[1]}" r="2.5" class="fill red"/>
+    </g>`;
   }
 
-  barbell.svg.addEventListener("click", addPlates);
-  barbell.button.addEventListener("click", addPlates);
-  drawBarbell();
+  function drawSquat() {
+    squatWidth = fitToScreen(squat.svg, squatHeight);
+    const count = Math.max(3, Math.floor(squatWidth / 105));
+    const moments = Array.from({ length: count }, (_, i) => i / (count - 1));
+    const barPath = Array.from({ length: 81 }, (_, i) => getPose(placeAt(i / 80), depthAt(i / 80)).bar);
+
+    squat.svg.innerHTML =
+      floor(squatWidth, ground) +
+      moments.map((progress) => drawPerson(placeAt(progress), depthAt(progress), "ghost")).join("") +
+      `<path class="red" d="M${barPath.join("L")}" stroke-dasharray="1 4"/>
+      <g class="lifter">${drawPerson(placeAt(0), 0, "person")}</g>`;
+  }
+
+  function moveLifter(progress) {
+    squat.svg.querySelector(".lifter").innerHTML = drawPerson(placeAt(progress), depthAt(progress), "person");
+  }
+
+  function countRep() {
+    reps++;
+    const inSet = reps % REPS_PER_SET;
+    squat.hint.textContent = inSet
+      ? `${inSet} ${inSet === 1 ? "rep" : "reps"}. Keep going!`
+      : `${REPS_PER_SET} reps. That’s a set! Take a rest.`;
+  }
+
+  function doRep() {
+    if (moving) return;
+    if (noMotion) return countRep();
+    moving = true;
+    const length = 2200; // milliseconds
+    const start = performance.now();
+    const step = (now) => {
+      const progress = Math.min(1, Math.max(0, (now - start) / length));
+      moveLifter(progress);
+      if (progress < 1) return requestAnimationFrame(step);
+      moving = false;
+      countRep();
+    };
+    requestAnimationFrame(step);
+  }
+
+  squat.svg.addEventListener("click", doRep);
+  squat.button.addEventListener("click", doRep);
+
+  /* ---------- Start ---------- */
+
+  function drawToFit() {
+    drawShelf();
+    drawSquat();
+  }
+
+  drawToFit();
+  pullOut(BOOKS[0]);
+
+  let lastWidth = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth === lastWidth) return; // phones resize when the address bar hides
+    lastWidth = innerWidth;
+    drawToFit();
+  });
 })();

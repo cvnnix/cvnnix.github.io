@@ -321,6 +321,24 @@
       return () => drawCurves(random(150, 226));
     },
 
+    // One training example (left) that reaches most of a grid of situations (right)
+    "one-example"(svg) {
+      const start = [20, 95];
+      const cells = range(200, (i) => [150 + (i % 20) * 8, 23 + Math.floor(i / 20) * 16]);
+      return () => {
+        const reached = [...cells].sort(() => Math.random() - 0.5).slice(0, 143);
+        const curves = reached.slice(0, 40).map(([x, y]) => {
+          const bend = start[0] + (x - start[0]) * 0.5;
+          return `<path class="line" pathLength="1" d="M${start}C${bend} ${start[1]} ${bend} ${y} ${x - 3} ${y}" stroke-width=".5" opacity=".45"/>`;
+        });
+        const grid = cells.map(([x, y]) => {
+          const className = reached.some((cell) => cell[0] === x && cell[1] === y) ? "shape node red" : "node soft";
+          return `<circle class="${className}" cx="${x}" cy="${y}" r="2.3" stroke-width=".8"/>`;
+        });
+        draw(svg, [...curves, ...grid, `<circle class="fill red" cx="${start[0]}" cy="${start[1]}" r="4.5"/>`], true);
+      };
+    },
+
     // Many random scenarios, with the worst one in red
     scenarios(svg) {
       return () => {
