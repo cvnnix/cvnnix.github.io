@@ -1,0 +1,389 @@
+/* Everything about how the site looks.
+   To change colors or fonts, edit the two lists right below. */
+
+/* ==================== COLORS AND FONTS ==================== */
+
+:root {
+  --text: #24211f;
+  --background: #ffffff;
+  --accent: #7a2436;     /* links, highlights and the red in the figures */
+  --muted: #6a635e;      /* dates, captions and other quiet text */
+  --soft: #a59d96;       /* timeline lines and figure axes */
+  --rule: #ddd8d3;       /* thin divider lines */
+  --serif: "Source Serif", Georgia, serif;
+  --sans: "Source Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --text: #e6e1dc;
+  --background: #1b1918;
+  --accent: #db929f;
+  --muted: #aba29b;
+  --soft: #7a726b;
+  --rule: #3d3835;
+}
+
+@font-face {
+  font-family: "Source Serif";
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/source-serif.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/source-serif-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans";
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/source-sans.woff2") format("woff2");
+}
+
+/* ==================== BASICS ==================== */
+
+* { box-sizing: border-box; }
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* room for the tabs when jumping to a section */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 400 1.0625rem/1.6 var(--serif);
+  color: var(--text);
+  background: var(--background);
+}
+
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+h1 { font-size: 2rem; line-height: 1.1; letter-spacing: -0.01em; }
+h2 { font-size: 1.4rem; line-height: 1.25; }
+h3 { font-size: 1.125rem; line-height: 1.35; }
+b { font-weight: 600; }
+p { text-wrap: pretty; }
+
+a { color: inherit; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+main p a { color: var(--accent); }
+
+button {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.timeline, .links, .tabs, .where, .topic-list, .topic-status, dt { font-family: var(--sans); }
+
+/* ==================== TABS ==================== */
+
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  font-size: 1rem;
+  background: var(--background);
+  border-bottom: 1px solid var(--rule);
+}
+.tabs a {
+  margin-bottom: -1px;
+  padding: 0.95rem 0 0.75rem;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.tabs a:hover { color: var(--accent); }
+.tabs a.here { border-color: var(--accent); }
+
+.mode { margin-left: auto; padding: 0.6rem 0; color: var(--muted); }
+.mode:hover { color: var(--text); text-decoration: underline; }
+
+/* ==================== ABOUT AND BACKGROUND ==================== */
+
+.about {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+.about p { max-width: 40rem; font-size: 1.125rem; }
+.about p + p { margin-top: 0.9rem; }
+.about img { flex: none; width: 10rem; height: 12.5rem; object-fit: cover; }
+
+#background { margin-top: 2.75rem; }
+.facts { display: grid; gap: 0.8rem; margin-top: 1rem; }
+.facts div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.5rem; }
+dt { font-weight: 600; }
+
+/* ==================== TOPIC PICKER ==================== */
+
+.topics { margin-top: 2.75rem; }
+.topic-list { display: flex; flex-wrap: wrap; gap: 0.1rem 1.4rem; margin-top: 0.5rem; }
+.topic-list button {
+  padding: 0.3rem 0;
+  color: var(--accent);
+  text-decoration: underline 1px;
+  text-underline-offset: 0.25em;
+}
+.topic-list button:hover { text-decoration-thickness: 2px; }
+.topic-list button[aria-pressed="true"] {
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: underline 2px var(--accent);
+}
+.topic-status { margin-top: 0.4rem; color: var(--muted); }
+.show-all { margin-left: 0.4rem; color: var(--text); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* ==================== PROJECTS AND MISC ==================== */
+
+.part { margin-top: 3.75rem; }
+.part > h2 { padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); }
+
+article {
+  display: grid;
+  grid-template-columns: 17.5rem minmax(0, 1fr); /* figure, then text */
+  gap: 2.25rem;
+  align-items: start;
+  margin-top: 2.5rem;
+}
+article[hidden] { display: none; }
+.part > h2 + article { margin-top: 1.75rem; }
+.text { grid-column: 2; } /* keeps text lined up if a project has no figure */
+.where { margin: 0.2rem 0 0.5rem; line-height: 1.45; color: var(--muted); }
+#misc h3 + p { margin-top: 0.25rem; }
+
+figure + figure { margin-top: 1.25rem; }
+figcaption { margin-top: 0.35rem; font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
+figcaption button {
+  padding: 0.15rem 0;
+  color: var(--accent);
+  white-space: nowrap;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+figcaption button:hover { text-decoration-thickness: 2px; }
+
+/* ==================== FIGURES ==================== */
+/* Thin lines in the text color, with one accent color */
+
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: var(--text);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Colors and fills */
+figure .red { color: var(--accent); stroke: currentColor; }
+figure .soft { color: var(--soft); stroke: currentColor; }
+figure .fill { fill: currentColor; stroke: none; }
+.paper { fill: var(--background); }
+.grab-area { fill: transparent; stroke: none; }
+.hairline { stroke-width: 0.35; opacity: 0.4; }
+.band { fill: var(--accent); stroke: none; opacity: 0.09; }
+figure .shade { fill: currentColor; stroke: none; opacity: 0.07; }
+.gap { stroke: var(--accent); stroke-width: 0.8; }
+.node { fill: var(--background); }
+.node.red { fill: currentColor; }
+
+/* Words inside figures */
+figure text, figure tspan { fill: currentColor; stroke: none !important; }
+figure text { font: 400 11.5px var(--sans); }
+figure text.soft { color: var(--muted); }
+figure .headline { font: 400 14px var(--serif); }
+.align-middle { text-anchor: middle; }
+.align-end { text-anchor: end; }
+
+/* Warehouses */
+.store { cursor: grab; touch-action: none; }
+.store:hover .node { fill: currentColor; }
+
+/* Bookshelf */
+.book { cursor: pointer; outline-offset: 2px; }
+.book > g { transition: transform 0.25s ease-out; }
+.book:hover > g { transform: translateY(-4px); }
+.book.out > g { transform: translateY(-14px); color: var(--accent); stroke: currentColor; }
+figure .book text { font: 400 10.5px var(--serif); }
+
+/* Piano, violin and barbell */
+#piano svg, #barbell svg { touch-action: manipulation; }
+#barbell svg { cursor: pointer; }
+.key { cursor: pointer; fill: #ffffff; stroke: #24211f; }
+.key.black { fill: #24211f; }
+.key.down { fill: #d9a5ae; }
+.string { cursor: pointer; }
+.string.ringing { animation: ring 0.08s linear 6; }
+.string.ringing path { stroke: var(--accent); stroke-width: 1.5; }
+
+@keyframes ring {
+  25% { transform: translateY(-1px); }
+  75% { transform: translateY(1px); }
+}
+
+/* Figures draw themselves the first time they are seen */
+.waiting .line, .waiting .shape { opacity: 0; }
+.drawing .line { stroke-dasharray: 1 1; animation: draw-line 0.9s ease-out var(--delay, 0s) backwards; }
+.drawing .shape { animation: appear 0.3s ease-out var(--delay, 0s) backwards; }
+
+@keyframes draw-line {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 0.4; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+/* ==================== TIMELINE ==================== */
+/* js/main.js sets --start, --length and --column from the dates in index.html */
+
+.links { display: flex; gap: 1.25rem; font-size: 1rem; }
+.track { position: relative; }
+.track-name { position: absolute; font-weight: 600; }
+.track a { position: absolute; text-decoration: none; background: var(--soft); }
+.track a::after { content: ""; position: absolute; inset: -4px -7px; } /* easier to click */
+.track a.on { background: var(--accent); }
+.track a.off { opacity: 0.35; }
+.years { position: absolute; }
+.years span { position: absolute; line-height: 1; color: var(--muted); }
+
+/* ==================== COMPUTERS ==================== */
+/* The sidebar stays on the left and the timeline runs from bottom to top */
+
+@media (min-width: 62rem) {
+  body {
+    display: grid;
+    grid-template-columns: 25rem minmax(0, 1fr); /* sidebar, then page */
+    max-width: 80rem;
+    margin: 0 auto;
+  }
+  main { min-width: 0; max-width: 53rem; padding: 0.75rem 2.5rem 5rem 2rem; }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 32rem;
+    padding: 2.25rem 1rem 1.5rem 2.5rem;
+    font-size: 0.9063rem;
+  }
+  .timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: 4.95rem 8.25rem 1fr; /* Education, Research, Work */
+    height: min(25rem, calc(100vh - 14rem));
+    min-height: 20rem;
+    margin: 3.75rem 0 2rem 2.9rem;
+  }
+  .years { inset: 0; }
+  .years span { left: -2.9rem; bottom: var(--start); transform: translateY(50%); }
+  .track-name { top: -1.9rem; line-height: 1.2; }
+
+  .track a {
+    left: calc(3px + var(--column) * 0.55rem);
+    bottom: var(--start);
+    width: 1.5px;
+    height: var(--length);
+  }
+  .track a.on { width: 2.5px; margin-left: -0.5px; color: var(--accent); }
+  .track a::before { /* the dot */
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    border-radius: 50%;
+    background: inherit;
+  }
+  .track a span { position: absolute; top: -0.32rem; left: 0.75rem; line-height: 1.1; white-space: nowrap; }
+  .research a span { left: calc(1.25rem - var(--column) * 0.55rem); }
+  .track a:hover span { text-decoration: underline; }
+}
+
+/* Smaller laptops: slightly smaller figures */
+@media (min-width: 62rem) and (max-width: 74rem) {
+  article { grid-template-columns: 14.5rem minmax(0, 1fr); gap: 1.75rem; }
+}
+
+/* ==================== TABLETS AND PHONES ==================== */
+/* Everything is in one column and the timeline runs from left to right */
+
+@media (max-width: 61.99rem) {
+  body { display: flex; flex-direction: column; }
+  .sidebar { display: contents; }
+  .name { padding: 1.75rem 1.25rem 0.6rem; }
+  .links { padding: 0 1.25rem 0.9rem; }
+  .timeline { position: relative; order: 3; padding: 0.4rem 1.25rem 1.6rem; font-size: 0.875rem; }
+  main { order: 4; width: 100%; max-width: 46rem; padding: 0 1.25rem 4rem; }
+
+  .years { inset: 0 1.25rem 0 6rem; }
+  .years span { bottom: 0.25rem; left: var(--start); font-size: 0.8125rem; transform: translateX(-50%); }
+  .track { height: 1.4rem; margin-left: 4.75rem; }
+  .track-name { left: -4.75rem; line-height: 1.4rem; }
+  .track a {
+    top: calc(0.6rem + var(--column) * 0.3rem);
+    left: var(--start);
+    width: var(--length);
+    height: 2px;
+  }
+  .track a.on { height: 3px; }
+  .track a span { /* hidden on screen, still read aloud by screen readers */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .about p { font-size: 1.0625rem; }
+}
+
+@media (max-width: 44rem) {
+  article { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 3rem; }
+  .text { grid-column: 1; }
+  figure { max-width: 17.5rem; }
+  .about { flex-direction: column-reverse; gap: 1.25rem; margin-top: 2rem; }
+}
+
+@media (max-width: 40rem) {
+  .tabs { gap: 0.95rem; margin: 0 -1.25rem; padding: 0 1.25rem; }
+  .facts div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+@media (max-width: 24rem) {
+  .tabs { gap: 0.65rem; font-size: 0.9375rem; }
+}
+
+/* ==================== LESS MOTION ==================== */
+/* For visitors who turned off animations on their device */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .book > g { transition: none; }
+  .string.ringing { animation: none; }
+}

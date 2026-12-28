@@ -1,0 +1,370 @@
+/* The small figures beside each project.
+   All numbers here are random, made up for fun.
+
+   index.html picks a figure by name:  <figure data-figure="network">
+   Each function below sets up one figure and returns what its button does.
+   Drawing area: about 14 to 306 across and 0 to 190 down. */
+(() => {
+  /* ---------- Things you might want to change ---------- */
+
+  // Words between *stars* are shown in red. mood: 1 is good news, -1 is bad news.
+  const HEADLINES = [
+    { text: "Revenue *beats* on *strong* demand", mood: 1 },
+    { text: "Margins *improve* as costs ease", mood: 1 },
+    { text: "Guidance *raised* after *record* quarter", mood: 1 },
+    { text: "New product drives *solid* growth", mood: 1 },
+    { text: "Shares *fall* as outlook *weakens*", mood: -1 },
+    { text: "Company *warns* of slower sales", mood: -1 },
+    { text: "*Losses* widen despite cost cuts", mood: -1 },
+    { text: "Orders *slump* for a second month", mood: -1 },
+  ];
+
+  /* ---------- Helpers ---------- */
+
+  const LEFT = 14;
+  const RIGHT = 306;
+  const FLOOR = 172; // where the axis line sits
+  const noMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const random = (min, max) => min + Math.random() * (max - min);
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const range = (count, make) => Array.from({ length: count }, (_, i) => make(i));
+
+  // A random number from a bell curve centered on 0
+  function noise() {
+    return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+  }
+
+  // Shapes. A point is [x, y]. className "red" uses the accent color.
+  const path = (points) => "M" + points.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+  const line = (points, width, className = "", opacity = 1) =>
+    `<path class="line ${className}" pathLength="1" d="${path(points)}" stroke-width="${width}" opacity="${opacity}"/>`;
+  const dot = ([x, y]) => `<circle class="shape fill red" cx="${x}" cy="${y}" r="2.5"/>`;
+  const label = (x, y, text, className) => `<text class="shape ${className}" x="${x}" y="${y}">${text}</text>`;
+  const axis = `<path class="soft" d="M${LEFT} ${FLOOR}H${RIGHT}" stroke-width=".75"/>`;
+
+  // Puts shapes into the figure. With animate, they draw themselves one after another.
+  function draw(svg, shapes, animate = false) {
+    svg.innerHTML = shapes.join("");
+    svg.classList.remove("waiting", "drawing");
+    if (animate && !noMotion) {
+      [...svg.children].forEach((shape, i) => {
+        shape.style.setProperty("--delay", ((i / svg.children.length) * 0.5).toFixed(2) + "s");
+      });
+      svg.getBoundingClientRect(); // restarts the animation
+      svg.classList.add("drawing");
+    }
+  }
+
+  // Where the pointer is, in the figure's own coordinates
+  function pointerSpot(svg, event) {
+    const spot = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    return [spot.x, spot.y];
+  }
+
+  // Runs when the mouse moves over the figure, or when it is tapped on a phone
+  function onPointer(svg, action) {
+    ["pointermove", "pointerdown"].forEach((type) => {
+      svg.addEventListener(type, (event) => action(pointerSpot(svg, event)));
+    });
+  }
+
+  /* ---------- Figures ---------- */
+
+  const figures = {
+    // Three headlines, and a price that follows their mood
+    headlines(svg) {
+      return () => {
+        const chosen = [...HEADLINES].sort(() => Math.random() - 0.5).slice(0, 3);
+        const mood = chosen.reduce((sum, headline) => sum + headline.mood, 0);
+
+        const words = chosen.map((headline, i) =>
+          label(LEFT, 26 + i * 21, headline.text.replace(/\*(\w+)\*/g, '<tspan class="red">$1</tspan>'), "headline")
+        );
+
+        let wobble = 0;
+        const price = range(71, (i) => {
+          const y = clamp(134 - (mood * 10 * i) / 70 + wobble, 92, 168);
+          wobble = wobble * 0.93 + noise() * 2.3;
+          return [LEFT + i * 4.1, y];
+        });
+
+        draw(svg, [...words, axis, line(price, 1.2), dot(price.at(-1))], true);
+      };
+    },
+
+    // A neural network with one path lit up
+    network(svg) {
+      const layers = [
+        { nodes: 6, height: 112 },
+        { nodes: 10, height: 156 },
+        { nodes: 10, height: 156 },
+        { nodes: 10, height: 156 },
+        { nodes: 4, height: 84 },
+      ].map(({ nodes, height }, i) =>
+        range(nodes, (j) => [17 + i * 71.5, 95 - height / 2 + (j * height) / (nodes - 1)])
+      );
+      let lastNode = null;
+
+      function drawRoute(route) {
+        const connections = layers
+          .slice(0, -1)
+          .flatMap((layer, i) =>
+            layer.flatMap((from) => layers[i + 1].map((to) => `<path class="hairline" d="${path([from, to])}"/>`))
+          );
+        const nodes = layers.flatMap((layer, i) =>
+          layer.map((node) => {
+            const className = node === route[i] ? "node red" : "node";
+            return `<circle class="${className}" cx="${node[0]}" cy="${node[1]}" r="3"/>`;
+          })
+        );
+        draw(svg, [...connections, line(route, 1.4, "red"), ...nodes]);
+      }
+
+      onPointer(svg, (spot) => {
+        const nearest = layers.flat().reduce((a, b) => (distance(a, spot) <= distance(b, spot) ? a : b));
+        if (distance(nearest, spot) > 14 || nearest === lastNode) return;
+        lastNode = nearest;
+        drawRoute(layers.map((layer) => (layer.includes(nearest) ? nearest : pick(layer))));
+      });
+
+      return () => {
+        lastNode = null;
+        drawRoute(layers.map(pick));
+      };
+    },
+
+    // Stores that connect to their nearest warehouse
+    warehouses(svg) {
+      const warehouses = [[70, 62], [166, 134], [256, 58]];
+      let stores = [];
+      let held = -1; // number of the store being dragged
+
+      const nearestWarehouse = (store) =>
+        warehouses.reduce((a, b) => (distance(store, a) <= distance(store, b) ? a : b));
+
+      function placeStores() {
+        stores = [];
+        for (let tries = 0; stores.length < 13 && tries < 900; tries++) {
+          const spot = [random(16, 304), random(16, 174)];
+          if ([...stores, ...warehouses].every((other) => distance(spot, other) > 27)) stores.push(spot);
+        }
+      }
+
+      function moveStore(i) {
+        const [x, y] = stores[i];
+        svg.querySelectorAll(".route")[i].setAttribute("d", path([nearestWarehouse(stores[i]), stores[i]]));
+        svg.querySelectorAll(".store")[i].querySelectorAll("circle").forEach((circle) => {
+          circle.setAttribute("cx", x);
+          circle.setAttribute("cy", y);
+        });
+      }
+
+      svg.addEventListener("pointerdown", (event) => {
+        const store = event.target.closest(".store");
+        if (!store) return;
+        held = Number(store.dataset.number);
+        svg.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      });
+      svg.addEventListener("pointermove", (event) => {
+        if (held < 0) return;
+        const [x, y] = pointerSpot(svg, event);
+        stores[held] = [clamp(x, 8, 312), clamp(y, 8, 182)];
+        moveStore(held);
+      });
+      ["pointerup", "pointercancel"].forEach((type) => svg.addEventListener(type, () => (held = -1)));
+
+      return () => {
+        placeStores();
+        draw(
+          svg,
+          [
+            ...stores.map((store) => line([nearestWarehouse(store), store], 0.9, "route")),
+            ...warehouses.map(([x, y]) => `<rect class="shape fill red" x="${x - 4.5}" y="${y - 4.5}" width="9" height="9"/>`),
+            // The larger invisible circle makes a store easier to grab
+            ...stores.map(
+              ([x, y], i) => `<g class="store" data-number="${i}">
+                <circle class="grab-area" cx="${x}" cy="${y}" r="13"/>
+                <circle class="node" cx="${x}" cy="${y}" r="3.4"/>
+              </g>`
+            ),
+          ],
+          true
+        );
+      };
+    },
+
+    // A table of values with gaps to fill in
+    "missing-data"(svg, hint) {
+      const startingHint = hint.textContent;
+
+      onPointer(svg, (spot) => {
+        const gaps = [...svg.querySelectorAll(".gap")];
+        const filled = gaps.filter((gap) => distance([Number(gap.dataset.x), Number(gap.dataset.y)], spot) < 9);
+        if (!filled.length) return;
+        filled.forEach((gap) => gap.setAttribute("class", "fill red"));
+        const left = gaps.length - filled.length;
+        hint.textContent = left ? `${left} ${left === 1 ? "gap" : "gaps"} left.` : "No gaps left. Nice work!";
+      });
+
+      return () => {
+        const cells = range(13, (row) => {
+          const rowShade = random(0.15, 0.6);
+          return range(23, (column) => {
+            const x = 16 + column * 12.7;
+            const y = 14 + row * 12.7;
+            const isGap = Math.random() < 0.08;
+            const shade = clamp(rowShade + random(-0.12, 0.3), 0.08, 0.9);
+            return `<rect class="${isGap ? "gap" : "fill"}" x="${x}" y="${y}" width="9.6" height="9.6"
+              data-x="${x + 5}" data-y="${y + 5}" opacity="${isGap ? 1 : shade}"/>`;
+          });
+        }).flat();
+        hint.textContent = startingHint;
+        draw(svg, cells);
+      };
+    },
+
+    // Daily stock prices. Black days rise, red days fall.
+    market(svg) {
+      return () => {
+        const trend = random(-1.6, 1.6);
+        let open = random(80, 110);
+        const days = range(44, (i) => {
+          const close = clamp(open + trend + noise() * 7, 26, 150);
+          const x = 18 + i * 6.6;
+          const top = Math.min(open, close);
+          const height = Math.max(1, Math.abs(close - open));
+          const color = close > open ? "red" : ""; // larger y is lower on the page
+          open = close;
+          return `<path class="shape ${color}" d="M${x} ${top - random(1, 7)}V${top + height + random(1, 7)}" stroke-width=".8"/>
+            <rect class="shape fill ${color}" x="${x - 1.7}" y="${top}" width="3.4" height="${height}"/>`;
+        });
+        draw(svg, [axis, ...days], true);
+      };
+    },
+
+    // Past values, then a range of possible futures
+    forecast(svg) {
+      const steps = 43;
+      let wobble = 0;
+      const past = range(55, (i) => {
+        const point = [LEFT + i * 3, 112 + wobble - i * 0.35];
+        wobble = wobble * 0.88 + noise() * 3.2;
+        return point;
+      });
+      const [nowX, nowY] = past.at(-1);
+
+      let drift = 0;
+      const wiggles = range(steps + 1, () => {
+        const wiggle = drift;
+        drift = drift * 0.85 + noise() * 2;
+        return wiggle;
+      });
+
+      function band(size) {
+        const edge = (side) =>
+          range(steps + 1, (i) => [nowX + i * 3, nowY - i * 0.3 + side * size * Math.sqrt(i / steps)]);
+        return `<path class="band" d="${path([...edge(-1), ...edge(1).reverse()])}Z"/>`;
+      }
+
+      function drawFuture(endY) {
+        const end = clamp(endY, nowY - 72, Math.min(nowY + 48, 168));
+        const future = wiggles.map((wiggle, i) => [
+          nowX + i * 3,
+          i === 0 ? nowY : nowY + (end - nowY) * (i / steps) ** 0.8 + wiggle * (1 - i / steps),
+        ]);
+        draw(svg, [
+          axis,
+          band(62),
+          band(42),
+          band(22),
+          `<path class="soft" d="M${nowX} 14V${FLOOR}" stroke-width=".75" stroke-dasharray="2 3"/>`,
+          line(past, 1.2),
+          `<path class="red" d="${path(future)}" stroke-width="1.4"/>`,
+          dot(future.at(-1)),
+          label(nowX - 7, 24, "past", "soft align-end"),
+          label(nowX + 7, 24, "forecast", "soft"),
+        ]);
+      }
+
+      onPointer(svg, ([, y]) => drawFuture(y));
+      return () => drawFuture(random(nowY - 60, nowY + 44));
+    },
+
+    // Two bell curves that can be compared
+    groups(svg) {
+      const centerA = 128;
+      const curve = (center) =>
+        range(98, (i) => {
+          const x = LEFT + i * 3;
+          return [x, FLOOR - 118 * Math.exp(-(((x - center) / 34) ** 2) / 2)];
+        });
+
+      function drawCurves(spot) {
+        const centerB = clamp(spot, 96, 226);
+        const labelsCollide = centerB > 90 && centerB < 176;
+        draw(svg, [
+          `<path class="shade" d="${path(curve(centerA))}Z"/>`,
+          `<path class="shade red" d="${path(curve(centerB))}Z"/>`,
+          axis,
+          line(curve(centerA), 1.2),
+          line(curve(centerB), 1.2, "red"),
+          label(centerA, 44, "group A", "align-middle"),
+          label(centerB, labelsCollide ? 30 : 44, "group B", "align-middle red"),
+        ]);
+      }
+
+      onPointer(svg, ([x]) => drawCurves(x));
+      return () => drawCurves(random(150, 226));
+    },
+
+    // Many random scenarios, with the worst one in red
+    scenarios(svg) {
+      return () => {
+        const runs = range(46, () => {
+          let y = 62;
+          return range(59, (i) => {
+            if (i > 0) y = clamp(y + 0.45 + noise() * 3.6, 12, 170);
+            return [LEFT + i * 5, y];
+          });
+        });
+        const worst = runs.reduce((a, b) => (a.at(-1)[1] >= b.at(-1)[1] ? a : b));
+        const others = runs.filter((run) => run !== worst).map((run) => line(run, 0.6, "", 0.32));
+        draw(svg, [axis, ...others, line(worst, 1.4, "red")], true);
+      };
+    },
+  };
+
+  /* ---------- Start ---------- */
+
+  // Each figure draws itself the first time it is seen
+  const firstLook = new IntersectionObserver(
+    (seen) =>
+      seen
+        .filter((entry) => entry.isIntersecting)
+        .forEach(({ target }) => {
+          target.classList.replace("waiting", "drawing");
+          firstLook.unobserve(target);
+        }),
+    { threshold: 0.35 }
+  );
+
+  document.querySelectorAll("[data-figure]").forEach((figure) => {
+    const setUp = figures[figure.dataset.figure];
+    if (!setUp) return console.warn("No figure named", figure.dataset.figure);
+
+    const svg = figure.querySelector("svg");
+    const refresh = setUp(svg, figure.querySelector(".hint"));
+    refresh();
+    figure.querySelector("button").addEventListener("click", refresh);
+
+    if (!noMotion) {
+      svg.classList.remove("drawing");
+      svg.classList.add("waiting");
+      firstLook.observe(svg);
+    }
+  });
+})();
