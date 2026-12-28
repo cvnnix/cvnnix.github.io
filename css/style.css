@@ -111,17 +111,17 @@ button {
 
 /* ==================== TABS ==================== */
 
-.tabs {
+.topbar {
   position: sticky;
   top: 0;
   z-index: 2;
   display: flex;
-  align-items: center;
-  gap: 1.6rem;
-  font-size: 1rem;
+  justify-content: space-between;
+  font: 400 1rem/1.6 var(--sans);
   background: var(--background);
   border-bottom: 1px solid var(--rule);
 }
+.tabs { display: flex; gap: 1.6rem; }
 .tabs a {
   margin-bottom: -1px;
   padding: 0.95rem 0 0.75rem;
@@ -132,14 +132,29 @@ button {
 .tabs a:hover { color: var(--accent); }
 .tabs a.here { border-color: var(--accent); }
 
-.mode { margin-left: auto; padding: 0.6rem 0.25rem; line-height: 1; }
+/* Language menu and light/dark button */
+.controls { display: flex; align-items: center; gap: 1.1rem; }
+.mode { display: block; line-height: 0; }
+.language-menu { position: relative; display: flex; align-items: center; gap: 0.35rem; color: var(--muted); }
+.language-menu:hover { color: var(--accent); }
+.language-menu:focus-within { outline: 3px solid var(--accent); outline-offset: 3px; }
+.language-menu .chevron { width: 0.9rem; height: 0.9rem; margin-left: -0.1rem; color: inherit; }
+.language-menu select { /* invisible, on top of the words above, so a click opens the menu */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  font-size: 1rem;
+  opacity: 0;
+  cursor: pointer;
+}
+.language-menu option { color: var(--text); background: var(--background); }
 .mode .moon, .dark .mode .sun { display: none; } /* sun in light mode, moon in dark mode */
-.dark .mode .moon { display: inline; }
+.dark .mode .moon { display: block; }
 
 /* ==================== SECTIONS ==================== */
 /* Every section has the same heading, and a line between it and the one before */
 
-.part { margin-top: 3.25rem; padding-top: 2.25rem; border-top: 1px solid var(--rule); }
+.part { margin-top: 3.75rem; padding-top: 2.25rem; border-top: 1px solid var(--rule); }
 .part[hidden] { display: none; }
 #about { margin-top: 0; padding-top: 2rem; border-top: 0; } /* the tabs already have a line */
 .part > h2 {
@@ -158,13 +173,22 @@ button {
 .intro p + p { margin-top: 0.9rem; }
 
 /* Background */
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 3rem; }
 .facts h3 { margin-bottom: 0.6rem; }
 .facts li { display: flex; gap: 0.75rem; line-height: 1.45; }
-.facts li + li { margin-top: 0.75rem; }
+.facts li + li { margin-top: 1rem; }
 .facts .icon { margin-top: 0.15rem; }
 .facts b { font-weight: 400; }
-.facts a { color: var(--accent); }
+.language-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.language-links a {
+  padding: 0.1rem 0.65rem;
+  font: 400 0.9688rem/1.5 var(--sans);
+  text-decoration: none;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.language-links a:hover { color: var(--accent); border-color: var(--accent); }
+.language-links a[aria-current] { color: var(--accent); border-color: var(--accent); }
 .facts span { display: block; font-family: var(--sans); font-size: 0.9688rem; color: var(--muted); }
 
 /* ==================== TOPIC PICKER ==================== */
@@ -192,7 +216,7 @@ article {
   grid-template-columns: 17.5rem minmax(0, 1fr); /* figure, then text */
   gap: 2.25rem;
   align-items: start;
-  margin-top: 2.5rem;
+  margin-top: 3.75rem; /* space between entries */
 }
 article { scroll-margin-top: 1.5rem; }
 article[hidden] { display: none; }
@@ -200,9 +224,9 @@ article[hidden] { display: none; }
 .text { grid-column: 2; } /* keeps text lined up if a project has no figure */
 .where { margin: 0.2rem 0 0.5rem; line-height: 1.45; color: var(--muted); }
 .project-links { margin-top: 0.75rem; }
-.more { margin-top: 2.5rem; }
+.more { margin-top: 3rem; }
 
-.hobby + .hobby { margin-top: 2.75rem; }
+.hobby + .hobby { margin-top: 3.75rem; }
 .hobby p { margin: 0.25rem 0 1.25rem; }
 /* Sound button beside "Music" */
 .sound {
@@ -354,12 +378,6 @@ figure .book text { font: 400 14.5px var(--serif); }
 .contact h2 { font: 600 1rem/1.4 var(--sans); }
 .contact ul { display: grid; justify-items: start; gap: 0.15rem; margin-top: 0.3rem; }
 
-.languages { display: flex; align-items: center; gap: 0.9rem; margin-top: 0.9rem; font-size: 1rem; }
-.languages .icon { margin-right: -0.45rem; }
-.languages a { color: var(--muted); text-decoration: none; }
-.languages a:hover { color: var(--accent); text-decoration: underline 1px; }
-.languages a[aria-current] { color: var(--text); text-decoration: underline 2px var(--accent); text-underline-offset: 0.3em; }
-
 /* ==================== TIMELINE ==================== */
 /* js/main.js sets --start, --length and --column from the dates in index.html */
 
@@ -395,7 +413,7 @@ figure .book text { font: 400 14.5px var(--serif); }
     position: relative;
     display: grid;
     grid-template-columns: 4.95rem 8.25rem 1fr; /* Education, Research, Work */
-    height: clamp(11rem, calc(100vh - 27rem), 24rem); /* shrinks so the sidebar always fits */
+    height: clamp(11rem, calc(100vh - 24.25rem), 24rem); /* shrinks so the sidebar always fits */
     margin: 3.4rem 0 1.4rem 2.9rem;
   }
   .years { inset: 0; }
@@ -428,6 +446,8 @@ figure .book text { font: 400 14.5px var(--serif); }
 /* Smaller laptops: slightly smaller figures */
 @media (min-width: 62rem) and (max-width: 74rem) {
   article { grid-template-columns: 14.5rem minmax(0, 1fr); gap: 1.75rem; }
+  .tabs { gap: 1.1rem; }
+  .controls { gap: 0.8rem; }
 }
 
 /* ==================== TABLETS AND PHONES ==================== */
@@ -436,10 +456,13 @@ figure .book text { font: 400 14.5px var(--serif); }
 @media (max-width: 61.99rem) {
   body { display: flex; flex-direction: column; }
   .sidebar { display: contents; }
-  .profile { padding: 1.75rem 1.25rem 1rem; }
+  .profile { padding: 3.25rem 1.25rem 1rem; }
   .photo { width: 5.5rem; height: 5.5rem; }
-  .contact { padding: 0 1.25rem; }
-  .languages { padding: 0 1.25rem 1.25rem; }
+  .contact { padding: 0 1.25rem 1.25rem; }
+  .topbar { display: contents; }
+  .tabs { position: sticky; top: 0; z-index: 2; font: 400 1rem/1.6 var(--sans); background: var(--background); border-bottom: 1px solid var(--rule); }
+  .controls { position: absolute; top: 0.9rem; right: 1.25rem; }
+
   .timeline { position: relative; order: 3; padding: 0.4rem 1.25rem 1.6rem; font-size: 0.875rem; }
   main { order: 4; width: 100%; max-width: 46rem; padding: 0 1.25rem 4rem; }
 
@@ -465,7 +488,7 @@ figure .book text { font: 400 14.5px var(--serif); }
 }
 
 @media (max-width: 44rem) {
-  article { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 3rem; }
+  article { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 3.75rem; }
   .text { grid-column: 1; }
   article figure { max-width: 17.5rem; }
   .instruments { grid-template-columns: minmax(0, 17.5rem); gap: 2rem; }

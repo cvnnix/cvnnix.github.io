@@ -54,7 +54,6 @@ const TRANSLATIONS = {
     "tools-code": "编程与统计",
     "tools-data": "数据与仪表板",
     "languages": "语言",
-    "languages-note": "点击即可用该语言阅读本网站",
 
     // Topics
     "topics": "按主题浏览",
@@ -245,7 +244,6 @@ const TRANSLATIONS = {
     "tools-code": "Programmation et statistique",
     "tools-data": "Données et tableaux de bord",
     "languages": "Langues",
-    "languages-note": "Cliquez pour lire ce site dans la langue de votre choix",
 
     // Topics
     "topics": "Parcourir par thème",

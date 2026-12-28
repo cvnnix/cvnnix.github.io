@@ -24,7 +24,16 @@ document.querySelectorAll("[data-text]").forEach((element) => {
   element.innerHTML = say(element.dataset.text, element.innerHTML);
 });
 
-// Marks the current language
+// Marks the current language in the Languages section
 document.querySelectorAll("[data-language]").forEach((link) => {
   if (link.dataset.language === LANGUAGE) link.setAttribute("aria-current", "true");
+});
+
+// The menu at the top of the page. Switching keeps the visitor in the same section.
+const languageMenu = document.querySelector(".language-menu select");
+languageMenu.value = LANGUAGE;
+document.querySelector(".language-name").textContent = languageMenu.selectedOptions[0].textContent;
+languageMenu.addEventListener("change", () => {
+  const section = document.querySelector(".tabs .here")?.hash ?? "";
+  location.href = `?lang=${languageMenu.value}${scrollY > 100 ? section : ""}`;
 });
