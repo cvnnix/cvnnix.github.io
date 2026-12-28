@@ -37,6 +37,7 @@ const TRANSLATIONS = {
     "light-mode": "切换到浅色模式",
 
     // About
+    "listen": "朗读",
     "about-1": `你好，我是 Connie！我是<a href="https://www.vanderbilt.edu/" target="_blank" rel="noopener">范德堡大学</a>数据科学专业的硕士生。我的研究兴趣包括<b>统计与机器学习</b>、<b>运筹学</b>和<b>量化金融</b>。我目前与<a href="https://www.alliancebernstein.com/" target="_blank" rel="noopener">联博（AllianceBernstein）</a>合作，研究金融文本中的语言和情绪能否帮助预测股票收益。`,
     "about-2": `读硕士之前，我在 <a href="https://www.usaa.com/" target="_blank" rel="noopener">USAA</a> 担任量化风险分析师，建立经济预测、偏差审计和压力测试模型。我也曾在普渡大学、德州农工大学、香港大学和范德堡大学 ROCCA 实验室参与研究。更多信息请见我的<a href="Connie-Kang-Resume.pdf" target="_blank" rel="noopener">简历</a>（英文）。`,
     "about-3": `学习之余，我喜欢<a href="#misc">阅读、艺术、音乐和健身</a>。`,
@@ -248,6 +249,7 @@ const TRANSLATIONS = {
     "light-mode": "Passer en mode clair",
 
     // About
+    "listen": "Écouter",
     "about-1": `Bonjour, je m’appelle Connie ! Je suis étudiante en master de science des données à l’<a href="https://www.vanderbilt.edu/" target="_blank" rel="noopener">Université Vanderbilt</a>.
       Je m’intéresse à la <b>statistique et à l’apprentissage automatique</b>, à la <b>recherche opérationnelle</b> et à la <b>finance quantitative</b>.
       Je travaille actuellement avec <a href="https://www.alliancebernstein.com/" target="_blank" rel="noopener">AllianceBernstein</a> pour savoir si le langage et le ton des textes financiers peuvent aider à prédire le rendement des actions.`,

@@ -270,8 +270,8 @@ article[hidden] { display: none; }
 
 .hobby + .hobby { margin-top: 3.75rem; }
 .hobby p { margin: 0.25rem 0 1.25rem; }
-/* Sound button beside "Music" */
-.sound {
+/* Sound button beside "Music", and Listen button beside "About" */
+.sound, .listen {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -280,9 +280,10 @@ article[hidden] { display: none; }
   color: var(--muted);
   vertical-align: middle;
 }
-.sound:hover { color: var(--accent); }
-.sound .off, .sound.muted .on { display: none; }
-.sound.muted .off { display: block; }
+.listen[hidden] { display: none; }
+.sound:hover, .listen:hover { color: var(--accent); }
+.sound .off, .sound.muted .on, .listen .off, .listen.playing .on { display: none; }
+.sound.muted .off, .listen.playing .off { display: block; }
 
 /* The shelf, with the chosen book described to its right */
 #books { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; gap: 2.5rem; align-items: end; }

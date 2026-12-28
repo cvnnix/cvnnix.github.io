@@ -36,7 +36,7 @@
   <link rel="icon" href="favicon.svg">
   <!-- After editing a CSS or JS file, raise its ?v= number here (and at the bottom of this page).
        That makes browsers load the new version instead of a saved old one. -->
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 
   <!-- Picks dark or light mode before the page appears, so it doesn't flash -->
   <script>
@@ -140,7 +140,14 @@
 
   <!-- ==================== ABOUT ==================== -->
   <section id="about" class="part">
-    <h2 data-text="about">About</h2>
+    <h2>
+      <span data-text="about">About</span>
+      <button type="button" class="listen" hidden>
+        <svg class="icon on" aria-hidden="true"><use href="#icon-volume"/></svg>
+        <svg class="icon off" aria-hidden="true"><use href="#icon-player-stop"/></svg>
+        <span>Listen</span>
+      </button>
+    </h2>
     <div class="intro">
       <p data-text="about-1">
         Hi, I’m Connie! I’m a master’s student in data science at
@@ -200,7 +207,7 @@
           </li>
           <li>
             <svg class="icon" aria-hidden="true"><use href="#icon-chart-bar"/></svg>
-            <div><b>Snowflake, Tableau, Power BI</b><span data-text="tools-data">Data and dashboards</span></div>
+            <div><b>Snowflake, Tableau, Power BI, Excel</b><span data-text="tools-data">Data and dashboards</span></div>
           </li>
         </ul>
       </div>
@@ -557,6 +564,7 @@
   <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" /></symbol>
   <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M15 8a5 5 0 0 1 0 8" /><path d="M17.7 5a9 9 0 0 1 0 14" /><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /></symbol>
   <symbol id="icon-volume-off" viewBox="0 0 24 24"><path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464" /><path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615" /><path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664" /><path d="M3 3l18 18" /></symbol>
+  <symbol id="icon-player-stop" viewBox="0 0 24 24"><path d="M5 7a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -10" /></symbol>
   <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6" /></symbol>
   <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 5l0 14" /><path d="M18 11l-6 -6" /><path d="M6 11l6 -6" /></symbol>
   <symbol id="icon-school" viewBox="0 0 24 24"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" /><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></symbol>
@@ -568,11 +576,12 @@
   <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></symbol>
 </svg>
 
-<script src="js/translations.js?v=6"></script>
-<script src="js/language.js?v=6"></script>
-<script src="js/main.js?v=6"></script>
-<script src="js/figures.js?v=6"></script>
-<script src="js/misc.js?v=6"></script>
-<script src="js/art.js?v=6"></script>
+<script src="js/translations.js?v=7"></script>
+<script src="js/language.js?v=7"></script>
+<script src="js/main.js?v=7"></script>
+<script src="js/listen.js?v=7"></script>
+<script src="js/figures.js?v=7"></script>
+<script src="js/misc.js?v=7"></script>
+<script src="js/art.js?v=7"></script>
 </body>
 </html>
