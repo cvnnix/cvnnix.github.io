@@ -85,6 +85,7 @@
 
   function highlight() {
     waiting = false;
+    toTop.hidden = scrollY < innerHeight / 2;
     const readingLine = 170; // pixels from the top of the window
     const isAbove = (element) => element.getBoundingClientRect().top < readingLine;
     const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
@@ -180,6 +181,13 @@
       localStorage.setItem("mode", dark ? "dark" : "light");
     } catch (error) {}
   });
+
+  /* ---------- Back to top button ---------- */
+
+  const toTop = one(".to-top");
+  toTop.title = say("to-top", "Back to top");
+  toTop.setAttribute("aria-label", toTop.title);
+  toTop.addEventListener("click", () => scrollTo({ top: 0 }));
 
   /* ---------- Start ---------- */
 

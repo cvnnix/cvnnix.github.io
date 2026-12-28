@@ -36,7 +36,7 @@
   <link rel="icon" href="favicon.svg">
   <!-- After editing a CSS or JS file, raise its ?v= number here (and at the bottom of this page).
        That makes browsers load the new version instead of a saved old one. -->
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 
   <!-- Picks dark or light mode before the page appears, so it doesn't flash -->
   <script>
@@ -82,8 +82,8 @@
       <a href="#text-signals" data-start="2026-08" data-end="2027-05"><span>AllianceBernstein</span></a>
       <a href="#purdue" data-start="2026-06" data-end="2026-08"><span data-text="purdue-short">Purdue</span></a>
       <a href="#tamu" data-start="2025-06" data-end="2025-08"><span data-text="tamu-short">Texas A&amp;M</span></a>
-      <a href="#rocca" data-start="2024-01" data-end="2025-05"><span data-text="rocca-short">ROCCA Lab</span></a>
-      <a href="#hku" data-start="2023-05" data-end="2023-08"><span data-text="hku-short">Hong Kong</span></a>
+      <a href="#rocca" data-start="2024-01" data-end="2025-05"><span data-text="rocca-short">Vanderbilt</span></a>
+      <a href="#hku" data-start="2023-05" data-end="2023-08"><span data-text="hku-short">University of Hong Kong</span></a>
     </div>
 
     <div class="track">
@@ -96,7 +96,7 @@
   <div class="contact">
     <h2 data-text="contact">Contact</h2>
     <ul>
-      <li><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"/></svg> <span data-text="location">Nashville, Tennessee</span></li>
+      <li class="location"><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"/></svg> <span data-text="location">Nashville, Tennessee</span></li>
       <li><a href="mailto:connie.l.kang@vanderbilt.edu"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> <span data-text="email">Email</span></a></li>
       <li><a href="https://www.linkedin.com/in/connie-kang-n1" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-brand-linkedin"/></svg> LinkedIn</a></li>
       <li><a href="https://github.com/cvnnix" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> GitHub</a></li>
@@ -155,7 +155,7 @@
         and Vanderbilt’s ROCCA Lab. You can find more information in my
         <a href="Connie-Kang-Resume.pdf" target="_blank" rel="noopener">resume</a>.
       </p>
-      <p data-text="about-3">Outside of school, I love <a href="#misc">reading, music and the gym</a>.</p>
+      <p data-text="about-3">Outside of school, I love <a href="#misc">reading, art, music and the gym</a>.</p>
     </div>
   </section>
 
@@ -207,13 +207,18 @@
         <ul>
           <li>
             <svg class="icon" aria-hidden="true"><use href="#icon-language"/></svg>
-            <div class="language-links">
-              <a href="?lang=en#background" data-language="en" lang="en">English</a>
-              <a href="?lang=zh#background" data-language="zh" lang="zh-Hans">中文</a>
-              <a href="?lang=fr#background" data-language="fr" lang="fr">Français</a>
-            </div>
+            <div><b data-text="english">English</b></div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#icon-language"/></svg>
+            <div><b data-text="chinese">Chinese</b></div>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#icon-language"/></svg>
+            <div><b data-text="french">French</b></div>
           </li>
         </ul>
+        <p class="memo" data-text="languages-memo">Psst! This whole site can switch between all three, just for funsies. Try the menu at the top of the page.</p>
       </div>
     </div>
   </section>
@@ -357,9 +362,9 @@
     <article id="bias" class="project" data-topics="bayesian finance">
       <figure data-figure="groups">
         <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
+        <input type="range" class="slider" min="70" max="250" value="200">
         <figcaption>
-          <span class="hint" data-text="bias-hint">Slide the red curve to compare two groups.</span>
-          <button type="button" data-text="bias-button">Slide it</button>
+          <span class="hint"></span>
         </figcaption>
       </figure>
       <div class="text">
@@ -395,6 +400,28 @@
   <section id="projects" class="part">
     <h2 data-text="projects">Projects</h2>
 
+    <article id="photo-curation" class="project" data-topics="machine-learning bayesian optimization">
+      <figure data-figure="photo-set">
+        <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
+        <figcaption>
+          <span class="hint" data-text="photo-hint">Pick a photo to find three that match.</span>
+          <button type="button" data-text="photo-button">New photos</button>
+        </figcaption>
+      </figure>
+      <div class="text">
+        <h3 data-text="photo-title">Choosing photos with statistics and optimization</h3>
+        <p class="where" data-text="photo-where">Personal project<br>December 2026 to present</p>
+        <p data-text="photo">
+          I’m building an app that picks the photos in my own library that best fit a look I choose.
+          A Bayesian choice model learns my taste from side-by-side picks, and integer programming
+          selects a varied set for each post.
+        </p>
+        <ul class="project-links">
+          <li><a href="https://github.com/cvnnix/Photo-Curation-Optimizer" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> <span data-text="link-code">Code</span></a></li>
+        </ul>
+      </div>
+    </article>
+
     <article id="one-shot-opd" class="project" data-topics="machine-learning">
       <figure data-figure="one-example">
         <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
@@ -414,7 +441,6 @@
         <ul class="project-links">
           <li><a href="https://github.com/cvnnix/genai-one-shot-on-policy-distillation" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-brand-github"/></svg> <span data-text="link-code">Code</span></a></li>
           <li><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-world"/></svg> <span data-text="link-demo">Live demo</span></a></li>
-          <li><a href="https://youtu.be/o7Y2F0s0xmc" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-player-play"/></svg> <span data-text="link-video">Video</span></a></li>
           <li><a href="https://cvnnix.github.io/genai-one-shot-on-policy-distillation/present.html" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-presentation"/></svg> <span data-text="link-slides">Slides</span></a></li>
           <li><a href="https://arxiv.org/abs/2609.04172" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#icon-file-text"/></svg> <span data-text="link-paper">Paper</span></a></li>
         </ul>
@@ -470,6 +496,26 @@
     </div>
 
     <div class="hobby">
+      <h3 data-text="art">Art</h3>
+      <p data-text="art-text">I’ve been making art since I was young, in all kinds of mediums: oil, acrylic, charcoal, pencil, and Chinese calligraphy and brush painting.</p>
+      <figure id="art">
+        <div class="mediums">
+          <button type="button" data-medium="ink" data-text="ink">Ink brush</button>
+          <button type="button" data-medium="pencil" data-text="pencil">Pencil</button>
+          <button type="button" data-medium="charcoal" data-text="charcoal">Charcoal</button>
+          <button type="button" data-medium="oil" data-text="oil">Oil</button>
+          <button type="button" data-medium="acrylic" data-text="acrylic">Acrylic</button>
+        </div>
+        <canvas role="img" aria-label="Sketch pad"></canvas>
+        <figcaption>
+          <span class="hint" data-text="art-hint">Pick a medium and draw something.</span>
+          <button type="button" class="bamboo" data-text="art-bamboo">Paint bamboo</button>
+          <button type="button" class="clear" data-text="art-clear">Clear</button>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="hobby">
       <h3 data-text="gym">Gym</h3>
       <p data-text="gym-text">I also enjoy going to the gym.</p>
       <figure id="squat">
@@ -483,6 +529,10 @@
   </section>
 
 </main>
+
+<button type="button" class="to-top" hidden>
+  <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"/></svg>
+</button>
 
 <!-- ==================== ICONS ====================
      To use one: <svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>
@@ -498,20 +548,21 @@
   <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M15 8a5 5 0 0 1 0 8" /><path d="M17.7 5a9 9 0 0 1 0 14" /><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /></symbol>
   <symbol id="icon-volume-off" viewBox="0 0 24 24"><path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464" /><path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615" /><path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664" /><path d="M3 3l18 18" /></symbol>
   <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6" /></symbol>
+  <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M12 5l0 14" /><path d="M18 11l-6 -6" /><path d="M6 11l6 -6" /></symbol>
   <symbol id="icon-school" viewBox="0 0 24 24"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" /><path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></symbol>
   <symbol id="icon-presentation" viewBox="0 0 24 24"><path d="M3 4l18 0" /><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-10" /><path d="M12 16l0 4" /><path d="M9 20l6 0" /><path d="M8 12l3 -3l2 2l3 -3" /></symbol>
   <symbol id="icon-code" viewBox="0 0 24 24"><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></symbol>
   <symbol id="icon-chart-bar" viewBox="0 0 24 24"><path d="M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6" /><path d="M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10" /><path d="M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14" /><path d="M4 20h14" /></symbol>
   <symbol id="icon-language" viewBox="0 0 24 24"><path d="M9 6.371c0 4.418 -2.239 6.629 -5 6.629" /><path d="M4 6.371h7" /><path d="M5 9c0 2.144 2.252 3.908 6 4" /><path d="M12 20l4 -9l4 9" /><path d="M19.1 18h-6.2" /><path d="M6.694 3l.793 .582" /></symbol>
   <symbol id="icon-world" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M3.6 9h16.8" /><path d="M3.6 15h16.8" /><path d="M11.5 3a17 17 0 0 0 0 18" /><path d="M12.5 3a17 17 0 0 1 0 18" /></symbol>
-  <symbol id="icon-player-play" viewBox="0 0 24 24"><path d="M7 4v16l13 -8l-13 -8" /></symbol>
   <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></symbol>
 </svg>
 
-<script src="js/translations.js?v=4"></script>
-<script src="js/language.js?v=4"></script>
-<script src="js/main.js?v=4"></script>
-<script src="js/figures.js?v=4"></script>
-<script src="js/misc.js?v=4"></script>
+<script src="js/translations.js?v=5"></script>
+<script src="js/language.js?v=5"></script>
+<script src="js/main.js?v=5"></script>
+<script src="js/figures.js?v=5"></script>
+<script src="js/misc.js?v=5"></script>
+<script src="js/art.js?v=5"></script>
 </body>
 </html>

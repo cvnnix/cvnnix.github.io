@@ -296,18 +296,29 @@
       return () => drawFuture(random(nowY - 60, nowY + 44));
     },
 
-    // Two bell curves that can be compared
-    groups(svg) {
-      const centerA = 128;
+    // Two bell curves that can be compared. The slider or a drag moves group B.
+    groups(svg, hint) {
+      const slider = svg.parentElement.querySelector(".slider");
+      const spread = 34;
+      const centerA = 116;
       const curve = (center) =>
-        range(98, (i) => {
-          const x = LEFT + i * 3;
-          return [x, FLOOR - 118 * Math.exp(-(((x - center) / 34) ** 2) / 2)];
+        range(147, (i) => {
+          const x = LEFT + i * 2;
+          return [x, FLOOR - 118 * Math.exp(-(((x - center) / spread) ** 2) / 2)];
         });
 
-      function drawCurves(spot) {
-        const centerB = clamp(spot, 96, 226);
-        const labelsCollide = centerB > 90 && centerB < 176;
+      // How much of the two curves is shared: 100 when they match, near 0 when far apart
+      function overlap(gap) {
+        const z = Math.abs(gap) / spread / 2;
+        let area = 0;
+        for (let x = z; x < 6; x += 0.01) area += Math.exp((-x * x) / 2) * 0.01;
+        return Math.round((200 * area) / Math.sqrt(2 * Math.PI));
+      }
+
+      function drawCurves() {
+        const centerB = Number(slider.value);
+        const gap = Math.abs(centerB - centerA);
+        const lift = 15 * clamp((80 - gap) / 25, 0, 1); // keeps the two names apart
         draw(svg, [
           `<path class="shade" d="${path(curve(centerA))}Z"/>`,
           `<path class="shade red" d="${path(curve(centerB))}Z"/>`,
@@ -315,12 +326,74 @@
           line(curve(centerA), 1.2),
           line(curve(centerB), 1.2, "red"),
           label(centerA, 44, say("group-a", "group A"), "align-middle"),
-          label(centerB, labelsCollide ? 30 : 44, say("group-b", "group B"), "align-middle red"),
+          label(centerB, 44 - lift, say("group-b", "group B"), "align-middle red"),
         ]);
+        const count = overlap(gap);
+        hint.textContent = say("bias-hint", "Move the slider to compare two groups. They overlap by {count}%.", { count });
+        slider.setAttribute("aria-valuetext", `${count}%`);
       }
 
-      onPointer(svg, ([x]) => drawCurves(x));
-      return () => drawCurves(random(150, 226));
+      slider.setAttribute("aria-label", say("group-b", "group B"));
+      slider.addEventListener("input", drawCurves);
+
+      // The curve can be dragged too
+      let grabbedAt = null; // distance from the pointer to the middle of the curve
+      svg.addEventListener("pointerdown", (event) => {
+        grabbedAt = Number(slider.value) - pointerSpot(svg, event)[0];
+        svg.setPointerCapture(event.pointerId);
+      });
+      svg.addEventListener("pointermove", (event) => {
+        if (grabbedAt === null) return;
+        slider.value = pointerSpot(svg, event)[0] + grabbedAt;
+        drawCurves();
+      });
+      ["pointerup", "pointercancel"].forEach((type) => svg.addEventListener(type, () => (grabbedAt = null)));
+
+      return drawCurves;
+    },
+
+    // Small photos. The picked one is matched with three of similar light but other subjects.
+    "photo-set"(svg) {
+      const size = 52;
+      const subjects = [
+        `<path d="M0 42L16 20L27 35L36 25L52 42"/><circle cx="38" cy="13" r="4.5"/>`, // mountains
+        `<path d="M0 30H52M6 37q4-3 8 0t8 0t8 0M22 45q4-3 8 0t8 0t8 0"/><path d="M17 30a9 9 0 0 1 18 0"/>`, // sea
+        `<path d="M6 52V24H18V52M18 52V12H31V52M31 52V30H45V52M22 19H27M22 26H27M22 33H27M10 31H14M36 37H41"/>`, // city
+        `<circle cx="26" cy="19" r="4"/><path d="M26 15c-5-10 5-10 0 0M30 19c10-5 10 5 0 0M26 23c5 10-5 10 0 0M22 19c-10 5-10-5 0 0M26 28V52M26 44q9-1 11-9"/>`, // flower
+        `<path d="M13 23H35V33a9 9 0 0 1-9 9H22a9 9 0 0 1-9-9ZM35 26h3a4 4 0 0 1 0 9H35M8 46H40M20 17q-3-3 0-6M28 17q-3-3 0-6"/>`, // coffee
+      ];
+      let photos = [];
+
+      function drawPhotos(picked) {
+        const difference = (photo) => Math.abs(photo.light - picked.light);
+        const bestOfEach = subjects
+          .map((_, subject) => photos.filter((photo) => photo.subject === subject))
+          .filter((group) => !group.includes(picked))
+          .map((group) => group.reduce((a, b) => (difference(a) <= difference(b) ? a : b)));
+        const chosen = [picked, ...bestOfEach.sort((a, b) => difference(a) - difference(b)).slice(0, 3)];
+
+        draw(svg, photos.map((photo, i) => {
+          const x = LEFT + (i % 5) * 60;
+          const y = 9 + Math.floor(i / 5) * 60;
+          const isChosen = chosen.includes(photo);
+          return `<g class="photo-tile ${isChosen ? "chosen" : ""}" data-number="${i}" transform="translate(${x} ${y})">
+            <rect class="paper" width="${size}" height="${size}"/>
+            <rect class="fill" width="${size}" height="${size}" opacity="${photo.light}"/>
+            ${subjects[photo.subject]}
+            <rect class="frame" width="${size}" height="${size}"/>
+          </g>`;
+        }));
+      }
+
+      svg.addEventListener("click", (event) => {
+        const tile = event.target.closest(".photo-tile");
+        if (tile) drawPhotos(photos[tile.dataset.number]);
+      });
+
+      return () => {
+        photos = range(15, (i) => ({ subject: i % 5, light: random(0.02, 0.38) })).sort(() => Math.random() - 0.5);
+        drawPhotos(pick(photos));
+      };
     },
 
     // One training example (left) that reaches most of a grid of situations (right)
@@ -379,7 +452,7 @@
     const svg = figure.querySelector("svg");
     const refresh = setUp(svg, figure.querySelector(".hint"));
     refresh();
-    figure.querySelector("button").addEventListener("click", refresh);
+    figure.querySelector("button")?.addEventListener("click", refresh);
 
     if (!noMotion) {
       svg.classList.remove("drawing");

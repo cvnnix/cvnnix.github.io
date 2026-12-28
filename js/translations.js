@@ -20,7 +20,7 @@ const TRANSLATIONS = {
     "bachelors": "本科",
     "purdue-short": "普渡大学",
     "tamu-short": "德州农工大学",
-    "rocca-short": "ROCCA 实验室",
+    "rocca-short": "范德堡大学",
     "hku-short": "香港大学",
     "usaa-intern": "USAA 实习",
     "contact": "联系方式",
@@ -32,13 +32,14 @@ const TRANSLATIONS = {
     "projects": "项目",
     "misc": "兴趣",
     "resume": "简历",
+    "to-top": "回到顶部",
     "dark-mode": "切换到深色模式",
     "light-mode": "切换到浅色模式",
 
     // About
     "about-1": `你好，我是 Connie！我是<a href="https://www.vanderbilt.edu/" target="_blank" rel="noopener">范德堡大学</a>数据科学专业的硕士生。我的研究兴趣包括<b>统计与机器学习</b>、<b>运筹学</b>和<b>量化金融</b>。我目前与<a href="https://www.alliancebernstein.com/" target="_blank" rel="noopener">联博（AllianceBernstein）</a>合作，研究金融文本中的语言和情绪能否帮助预测股票收益。`,
     "about-2": `读硕士之前，我在 <a href="https://www.usaa.com/" target="_blank" rel="noopener">USAA</a> 担任量化风险分析师，建立经济预测、偏差审计和压力测试模型。我也曾在普渡大学、德州农工大学、香港大学和范德堡大学 ROCCA 实验室参与研究。更多信息请见我的<a href="Connie-Kang-Resume.pdf" target="_blank" rel="noopener">简历</a>（英文）。`,
-    "about-3": `学习之余，我喜欢<a href="#misc">阅读、音乐和健身</a>。`,
+    "about-3": `学习之余，我喜欢<a href="#misc">阅读、艺术、音乐和健身</a>。`,
 
     // Background
     "background": "背景",
@@ -54,6 +55,10 @@ const TRANSLATIONS = {
     "tools-code": "编程与统计",
     "tools-data": "数据与仪表板",
     "languages": "语言",
+    "english": "英语",
+    "chinese": "中文",
+    "french": "法语",
+    "languages-memo": "悄悄告诉你：整个网站都可以在这三种语言之间切换，纯属好玩！试试页面顶部的菜单吧。",
 
     // Topics
     "topics": "按主题浏览",
@@ -112,8 +117,7 @@ const TRANSLATIONS = {
     "bias-title": "保险模型的偏差审计",
     "bias-where": "USAA，量化风险分析师<br>2025 年 6 月至 2026 年 8 月",
     "bias": "我建立了一个贝叶斯推断模型，将基于人口普查的先验与姓名和地理位置数据结合起来，用于支持所有业务线 100 多个保险模型的偏差审计。",
-    "bias-hint": "滑动红色曲线，比较两个群体。",
-    "bias-button": "滑动",
+    "bias-hint": "拖动滑块，比较两个群体。它们重叠 {count}%。",
     "group-a": "群体 A",
     "group-b": "群体 B",
 
@@ -124,6 +128,12 @@ const TRANSLATIONS = {
     "stress-button": "再来一次",
 
     // Projects
+    "photo-title": "用统计与优化挑选照片",
+    "photo-where": "个人项目<br>2026 年 12 月至今",
+    "photo": "我正在开发一个应用，从我自己的照片库中挑出最符合所选风格的照片。贝叶斯选择模型通过两两比较学习我的喜好，再用整数规划为每个帖子选出一组多样的照片。",
+    "photo-hint": "选一张照片，找出另外三张与它相配的。",
+    "photo-button": "换一批照片",
+
     "opd-title": "用一个样本训练语言模型",
     "opd-where": "与 Steven (I-Min) Chen 合作，DS 6340：生成式人工智能模型<br>2026 年秋",
     "opd": "我们讲解了一篇 2026 年关于单样本在线策略蒸馏的论文：一个小型语言模型只用一道训练题就能持续进步。我制作了一个可在浏览器中模拟训练的互动演示，并用 PyTorch 编写了核心训练步骤。",
@@ -131,7 +141,6 @@ const TRANSLATIONS = {
     "opd-button": "再来一次",
     "link-code": "代码",
     "link-demo": "在线演示",
-    "link-video": "视频",
     "link-slides": "幻灯片",
     "link-paper": "论文",
     "more-code": "在 GitHub 上查看我的全部代码",
@@ -151,6 +160,16 @@ const TRANSLATIONS = {
     "sound-off": "已静音",
     "mute": "静音",
     "unmute": "开启声音",
+    "art": "艺术",
+    "art-text": "我从小就喜欢画画，尝试过各种媒介：油画、丙烯、炭笔、铅笔，还有中国书法和国画。",
+    "ink": "毛笔",
+    "pencil": "铅笔",
+    "charcoal": "炭笔",
+    "oil": "油画",
+    "acrylic": "丙烯",
+    "art-hint": "选一种媒介，随便画点什么吧。",
+    "art-bamboo": "画竹子",
+    "art-clear": "清空",
     "gym": "健身",
     "gym-text": "我也喜欢去健身房。",
     "squat-hint": "一次深蹲的分解动作。红线是杠铃的轨迹。",
@@ -206,8 +225,8 @@ const TRANSLATIONS = {
     "bachelors": "Licence",
     "purdue-short": "Purdue",
     "tamu-short": "Texas A&amp;M",
-    "rocca-short": "Labo ROCCA",
-    "hku-short": "Hong Kong",
+    "rocca-short": "Vanderbilt",
+    "hku-short": "Université de Hong Kong",
     "usaa-intern": "Stage USAA",
     "contact": "Contact",
     "location": "Nashville, Tennessee",
@@ -218,6 +237,7 @@ const TRANSLATIONS = {
     "projects": "Projets",
     "misc": "Loisirs",
     "resume": "CV",
+    "to-top": "Retour en haut",
     "dark-mode": "Passer en mode sombre",
     "light-mode": "Passer en mode clair",
 
@@ -228,7 +248,7 @@ const TRANSLATIONS = {
     "about-2": `Avant mon master, j’étais analyste quantitative des risques chez <a href="https://www.usaa.com/" target="_blank" rel="noopener">USAA</a>, où je construisais des modèles de prévision économique, d’audit des biais et de tests de résistance.
       J’ai aussi participé à des recherches à l’Université Purdue, à l’Université Texas A&amp;M, à l’Université de Hong Kong et au laboratoire ROCCA de Vanderbilt.
       Pour en savoir plus, consultez mon <a href="Connie-Kang-Resume.pdf" target="_blank" rel="noopener">CV</a> (en anglais).`,
-    "about-3": `En dehors des études, j’adore <a href="#misc">la lecture, la musique et la salle de sport</a>.`,
+    "about-3": `En dehors des études, j’adore <a href="#misc">la lecture, l’art, la musique et la salle de sport</a>.`,
 
     // Background
     "background": "Parcours",
@@ -244,6 +264,10 @@ const TRANSLATIONS = {
     "tools-code": "Programmation et statistique",
     "tools-data": "Données et tableaux de bord",
     "languages": "Langues",
+    "english": "Anglais",
+    "chinese": "Chinois",
+    "french": "Français",
+    "languages-memo": "Psst ! Tout le site existe dans ces trois langues, juste pour le plaisir. Essayez le menu en haut de la page.",
 
     // Topics
     "topics": "Parcourir par thème",
@@ -302,8 +326,7 @@ const TRANSLATIONS = {
     "bias-title": "Audit des biais dans les modèles d’assurance",
     "bias-where": "USAA, analyste quantitative des risques<br>Juin 2025 à août 2026",
     "bias": "J’ai construit un modèle d’inférence bayésienne qui combine des probabilités a priori issues du recensement avec des données de nom et de localisation. Il a servi à auditer les biais de plus de 100 modèles d’assurance, dans toutes les branches d’activité.",
-    "bias-hint": "Faites glisser la courbe rouge pour comparer deux groupes.",
-    "bias-button": "Faire glisser",
+    "bias-hint": "Faites glisser le curseur pour comparer deux groupes. Ils se recouvrent à {count} %.",
     "group-a": "groupe A",
     "group-b": "groupe B",
 
@@ -314,6 +337,12 @@ const TRANSLATIONS = {
     "stress-button": "Relancer",
 
     // Projects
+    "photo-title": "Choisir des photos grâce à la statistique et à l’optimisation",
+    "photo-where": "Projet personnel<br>Depuis décembre 2026",
+    "photo": "Je développe une application qui trouve, dans ma propre photothèque, les photos les plus proches d’un style choisi. Un modèle de choix bayésien apprend mes goûts en comparant des photos deux à deux, puis la programmation en nombres entiers sélectionne un ensemble varié pour chaque publication.",
+    "photo-hint": "Choisissez une photo pour en trouver trois autres qui vont avec.",
+    "photo-button": "Nouvelles photos",
+
     "opd-title": "Entraîner un modèle de langage avec un seul exemple",
     "opd-where": "Avec Steven (I-Min) Chen, DS 6340 : Modèles d’IA générative<br>Automne 2026",
     "opd": "Nous avons présenté un article de 2026 sur la distillation « on-policy » à un seul exemple, où un petit modèle de langage continue de progresser grâce à une seule question d’entraînement. J’ai créé une démo interactive qui simule l’entraînement dans le navigateur, et écrit l’étape centrale de l’entraînement en PyTorch.",
@@ -321,7 +350,6 @@ const TRANSLATIONS = {
     "opd-button": "Relancer",
     "link-code": "Code",
     "link-demo": "Démo",
-    "link-video": "Vidéo",
     "link-slides": "Diapositives",
     "link-paper": "Article",
     "more-code": "Voir tout mon code sur GitHub",
@@ -341,6 +369,16 @@ const TRANSLATIONS = {
     "sound-off": "Son coupé",
     "mute": "Couper le son",
     "unmute": "Activer le son",
+    "art": "Art",
+    "art-text": "Je fais de l’art depuis mon enfance, avec toutes sortes de techniques : huile, acrylique, fusain, crayon, ainsi que la calligraphie et la peinture chinoises au pinceau.",
+    "ink": "Encre",
+    "pencil": "Crayon",
+    "charcoal": "Fusain",
+    "oil": "Huile",
+    "acrylic": "Acrylique",
+    "art-hint": "Choisissez une technique et dessinez.",
+    "art-bamboo": "Peindre un bambou",
+    "art-clear": "Effacer",
     "gym": "Sport",
     "gym-text": "J’aime aussi aller à la salle de sport.",
     "squat-hint": "Un squat, image par image. La ligne rouge suit la barre.",
