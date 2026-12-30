@@ -36,7 +36,7 @@
   <link rel="icon" href="favicon.svg">
   <!-- After editing a CSS or JS file, raise its ?v= number here (and at the bottom of this page).
        That makes browsers load the new version instead of a saved old one. -->
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 
   <!-- Picks dark or light mode before the page appears, so it doesn't flash -->
   <script>
@@ -82,7 +82,8 @@
       <a href="#text-signals" data-start="2026-08" data-end="2027-05"><span>AllianceBernstein</span></a>
       <a href="#purdue" data-start="2026-06" data-end="2026-08"><span data-text="purdue-short">Purdue</span></a>
       <a href="#tamu" data-start="2025-06" data-end="2025-08"><span data-text="tamu-short">Texas A&amp;M</span></a>
-      <a href="#rocca" data-start="2024-01" data-end="2025-05"><span data-text="rocca-short">Vanderbilt</span></a>
+      <a href="#sanctions" data-start="2024-01" data-end="2025-05"><span data-text="vanderbilt-short">Vanderbilt</span></a>
+      <a href="#military" data-start="2024-08" data-end="2025-01"><span data-text="vanderbilt-short">Vanderbilt</span></a>
       <a href="#hku" data-start="2023-05" data-end="2023-08"><span data-text="hku-short">University of Hong Kong</span></a>
     </div>
 
@@ -309,20 +310,38 @@
       </div>
     </article>
 
-    <article id="rocca" class="project" data-topics="policy">
-      <figure data-figure="missing-data">
+    <article id="sanctions" class="project" data-topics="policy">
+      <figure data-figure="before-after">
         <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
         <figcaption>
-          <span class="hint" data-text="rocca-hint">Go over the gaps to fill in missing data.</span>
-          <button type="button" data-text="rocca-button">Start over</button>
+          <span class="hint" data-text="sanctions-hint">Point to choose when sanctions begin. The shaded gap is their effect.</span>
+          <button type="button" data-text="sanctions-button">New countries</button>
         </figcaption>
       </figure>
       <div class="text">
-        <h3 data-text="rocca-title">Economic sanctions and military capabilities</h3>
-        <p class="where" data-text="rocca-where">Vanderbilt ROCCA Lab, advised by Dr. Brett V. Benson and Dr. Andres J. Gannon<br>2024 to 2025</p>
-        <p data-text="rocca">
-          I expanded datasets on key sanction variables by 85% and reviewed more than 200 documents to support a
-          difference-in-differences design. I also compiled data on more than 3,000 weapons systems for the rDMC dataset.
+        <h3 data-text="sanctions-title">Measuring the effects of economic sanctions</h3>
+        <p class="where" data-text="sanctions-where">Vanderbilt ROCCA Lab, advised by Dr. Brett V. Benson<br>January 2024 to May 2025</p>
+        <p data-text="sanctions">
+          I expanded datasets on key sanction variables, such as trade elasticity and GDP, by 85%. I also reviewed
+          more than 200 documents on past sanctions to support a difference-in-differences design.
+        </p>
+      </div>
+    </article>
+
+    <article id="military" class="project" data-topics="policy">
+      <figure data-figure="missing-data">
+        <svg viewBox="12 0 296 190" aria-hidden="true"></svg>
+        <figcaption>
+          <span class="hint" data-text="military-hint">Go over the gaps to fill in missing data.</span>
+          <button type="button" data-text="military-button">Start over</button>
+        </figcaption>
+      </figure>
+      <div class="text">
+        <h3 data-text="military-title">Mapping military capabilities across countries</h3>
+        <p class="where" data-text="military-where">Vanderbilt ROCCA Lab, advised by Dr. Andres J. Gannon<br>August 2024 to January 2025</p>
+        <p data-text="military">
+          I compiled data on more than 3,000 weapons systems for the Distribution of Military Capabilities (rDMC)
+          dataset. I also filled in a decade of military records using the IISS Military Balance.
         </p>
       </div>
     </article>
@@ -576,12 +595,12 @@
   <symbol id="icon-file-text" viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 9l1 0" /><path d="M9 13l6 0" /><path d="M9 17l6 0" /></symbol>
 </svg>
 
-<script src="js/translations.js?v=8"></script>
-<script src="js/language.js?v=8"></script>
-<script src="js/main.js?v=8"></script>
-<script src="js/listen.js?v=8"></script>
-<script src="js/figures.js?v=8"></script>
-<script src="js/misc.js?v=8"></script>
-<script src="js/art.js?v=8"></script>
+<script src="js/translations.js?v=9"></script>
+<script src="js/language.js?v=9"></script>
+<script src="js/main.js?v=9"></script>
+<script src="js/listen.js?v=9"></script>
+<script src="js/figures.js?v=9"></script>
+<script src="js/misc.js?v=9"></script>
+<script src="js/art.js?v=9"></script>
 </body>
 </html>

@@ -197,6 +197,43 @@
       };
     },
 
+    // One sanctioned country next to others. The dashed line is where it would have gone.
+    "before-after"(svg) {
+      const xs = range(48, (i) => 18 + i * 6);
+      let others = [];
+      let without = []; // the sanctioned country, if nothing had happened
+      let strength = 0;
+
+      function drawLines(start) {
+        const effect = (x) => strength * (1 - Math.exp(-Math.max(0, x - start) / 45));
+        const sanctioned = without.map(([x, y]) => [x, y + effect(x)]);
+        const after = (points) => points.filter(([x]) => x >= start);
+        draw(svg, [
+          axis,
+          `<path class="shade accent" d="${path([...after(without), ...after(sanctioned).reverse()])}Z"/>`,
+          `<path class="soft" d="M${start.toFixed(1)} 28V${FLOOR}" stroke-width=".9" stroke-dasharray="2 3"/>`,
+          `<path class="accent" d="${path(after(without))}" stroke-width=".9" stroke-dasharray="3 3"/>`,
+          line(others, 1.2),
+          line(sanctioned, 1.4, "accent"),
+          label(start, 20, say("sanctions-begin", "sanctions begin"), "soft align-middle"),
+          label(18, Math.min(...others.slice(0, 16).map(([, y]) => y)) - 7, say("not-sanctioned", "other countries"), ""),
+          label(18, Math.max(...without.slice(0, 18).map(([, y]) => y)) + 16, say("sanctioned", "sanctioned country"), "accent"),
+        ]);
+      }
+
+      onPointer(svg, ([x]) => drawLines(clamp(x, 125, 240)));
+
+      return () => {
+        const slope = random(0.08, 0.16);
+        let shared = 0; // ups and downs that every country has
+        const trend = xs.map((x) => (shared = shared * 0.8 + noise() * 1.6) - slope * x);
+        others = xs.map((x, i) => [x, 78 + trend[i] + noise() * 0.6]);
+        without = xs.map((x, i) => [x, 108 + trend[i] + noise() * 0.6]);
+        strength = random(38, 58);
+        drawLines(random(130, 180));
+      };
+    },
+
     // A table of values with gaps to fill in
     "missing-data"(svg, hint) {
       const startingHint = hint.textContent;

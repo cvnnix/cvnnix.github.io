@@ -32,7 +32,7 @@ The other files rarely need changes:
 2. Make the change.
 3. Click **Commit changes**.
 
-**If you edit a CSS or JS file,** also raise its number in `index.html`, for example from `style.css?v=8` to `style.css?v=9`.
+**If you edit a CSS or JS file,** also raise its number in `index.html`, for example from `style.css?v=9` to `style.css?v=10`.
 Otherwise people may see the old version for a while, because browsers save these files.
 
 To see changes before publishing, download the repository and double-click `index.html`.
@@ -81,7 +81,7 @@ To link to code or a demo, add this after the last `<p>`:
 Dates are year-month. The timeline makes room by itself.
 
 **3. Add a figure (optional).** Copy a `<figure>` block from another project and paste it above `<div class="text">`.
-Its `data-figure` can be `headlines`, `network`, `warehouses`, `missing-data`, `market`, `forecast`, `groups`, `scenarios`, `one-example` or `photo-set`.
+Its `data-figure` can be `headlines`, `network`, `warehouses`, `before-after`, `missing-data`, `market`, `forecast`, `groups`, `scenarios`, `one-example` or `photo-set`.
 
 ## Adding a topic
 
